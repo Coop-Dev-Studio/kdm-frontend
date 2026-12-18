@@ -1,0 +1,78 @@
+@use 'styles/mixins' as *;
+
+.footer {
+  // box model
+  margin-top: auto;
+  padding-block: 3rem 1.5rem;
+
+  // typography
+  color: var(--white);
+
+  // visual
+  background: var(--black);
+}
+
+.logo {
+  // visual
+  filter: invert(1);
+}
+
+.grid {
+  // box model
+  display: grid;
+  gap: 2rem;
+
+  @include atTablet768 {
+    // css grid
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+  }
+
+  h2 {
+    // typography
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+  }
+
+  p {
+    // box model
+    margin-top: 0.75rem;
+
+    // typography
+    color: #ffffff99;
+  }
+
+  button {
+    // box model
+    padding: 0;
+    border: 0;
+
+    // typography
+    color: #ffffff99;
+
+    // visual
+    background: transparent;
+    cursor: pointer;
+  }
+
+  li + li {
+    // box model
+    margin-top: 0.5rem;
+  }
+}
+
+.bottom {
+  // box model
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ffffff22;
+
+  ul {
+    // box model
+    display: flex;
+    gap: 0.5rem;
+  }
+}

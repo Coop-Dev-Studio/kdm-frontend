@@ -1,0 +1,42 @@
+@use 'styles/mixins' as *;
+
+.section {
+  // box model
+  display: grid;
+  gap: 1.5rem;
+
+  h2 {
+    // typography
+    font-size: 2rem;
+    text-align: center;
+  }
+}
+
+.viewport {
+  // visual
+  overflow: hidden;
+}
+
+.row {
+  // box model
+  display: flex;
+}
+
+.slide {
+  // box model
+  flex: 0 0 80%;
+  padding-right: 1rem;
+
+  @include atTablet768 {
+    // box model
+    flex-basis: 25%;
+  }
+}
+
+.more {
+  // box model
+  justify-self: center;
+  padding: 0.75rem 2rem;
+  border: 1px solid var(--line);
+  border-radius: 4rem;
+}

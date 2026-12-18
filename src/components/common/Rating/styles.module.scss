@@ -1,0 +1,46 @@
+.rating {
+  // box model
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+
+  // typography
+  font-size: 0.875rem;
+}
+
+.stars {
+  // box model
+  display: inline-flex;
+  gap: 0.1rem;
+
+  // typography
+  color: var(--star);
+}
+
+.star {
+  // positioning
+  position: relative;
+
+  // box model
+  width: 1rem;
+  height: 1rem;
+}
+
+.empty {
+  // typography
+  color: #00000033;
+}
+
+.clip {
+  // positioning
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  // box model
+  overflow: hidden;
+  height: 1rem;
+
+  // typography
+  color: var(--star);
+}

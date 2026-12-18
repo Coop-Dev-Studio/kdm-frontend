@@ -1,0 +1,37 @@
+.line {
+  // box model
+  display: grid;
+  grid-template-columns: 6rem 1fr auto auto;
+  gap: 1rem;
+  align-items: center;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+
+  img {
+    // box model
+    width: 6rem;
+    height: 6rem;
+    border-radius: 0.75rem;
+
+    // visual
+    object-fit: cover;
+    background: var(--canvas);
+  }
+
+  p {
+    // typography
+    color: var(--muted);
+  }
+
+  button {
+    // box model
+    border: 0;
+
+    // typography
+    color: var(--red);
+
+    // visual
+    background: transparent;
+    cursor: pointer;
+  }
+}

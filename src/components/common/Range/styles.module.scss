@@ -1,0 +1,14 @@
+.range {
+  // box model
+  display: grid;
+  gap: 0.5rem;
+
+  label {
+    // box model
+    display: grid;
+    gap: 0.25rem;
+
+    // typography
+    font-size: 0.875rem;
+  }
+}

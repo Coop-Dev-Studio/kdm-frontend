@@ -1,0 +1,44 @@
+@use 'styles/mixins' as *;
+
+.page {
+  // box model
+  padding-block: 1.5rem 3rem;
+
+  h1 {
+    // box model
+    margin-block: 1rem 1.5rem;
+
+    // typography
+    font-size: 2rem;
+  }
+}
+
+.layout {
+  // box model
+  display: grid;
+  gap: 1.5rem;
+
+  @include atTablet768 {
+    // css grid
+    grid-template-columns: 1.4fr 0.8fr;
+  }
+}
+
+.empty {
+  // box model
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+
+  a {
+    // box model
+    padding: 0.75rem 1.5rem;
+    border-radius: 4rem;
+
+    // typography
+    color: var(--white);
+
+    // visual
+    background: var(--black);
+  }
+}

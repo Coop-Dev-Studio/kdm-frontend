@@ -1,0 +1,32 @@
+.list {
+  // box model
+  display: grid;
+  gap: 1rem;
+
+  button {
+    // box model
+    justify-self: start;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 4rem;
+
+    // visual
+    background: var(--white);
+    cursor: pointer;
+  }
+
+  li {
+    // box model
+    display: grid;
+    gap: 0.35rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+  }
+
+  time {
+    // typography
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+}

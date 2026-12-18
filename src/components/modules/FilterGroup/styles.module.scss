@@ -1,0 +1,63 @@
+.form {
+  // box model
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+
+  fieldset {
+    // box model
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+.colors,
+.sizes {
+  // box model
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.colors label {
+  // positioning
+  position: relative;
+
+  input {
+    // positioning
+    position: absolute;
+    opacity: 0;
+  }
+
+  span {
+    // box model
+    display: block;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+
+  input:checked + span {
+    // box model
+    outline: 2px solid var(--black);
+    outline-offset: 2px;
+  }
+}
+
+.sizes label {
+  // box model
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 4rem;
+
+  input {
+    // box model
+    margin-right: 0.25rem;
+  }
+}

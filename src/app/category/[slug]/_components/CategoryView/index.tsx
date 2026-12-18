@@ -1,0 +1,104 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import Breadcrumbs from '@/components/common/Breadcrumbs';
+import Pagination from '@/components/common/Pagination';
+import FilterGroup from '@/components/modules/FilterGroup';
+import ProductCard from '@/components/modules/ProductCard';
+import {
+  applyFilters,
+  emptyFilters,
+  pageOf,
+  sortProducts,
+} from '@/lib/catalog';
+import type { Product, SortId, Style } from '@/types/catalog';
+import styles from './styles.module.scss';
+
+export default function CategoryView({
+  style,
+  products,
+}: {
+  style: Style;
+  products: Product[];
+}) {
+  const [draft, setDraft] = useState(emptyFilters);
+  const [applied, setApplied] = useState(emptyFilters);
+  const [sort, setSort] = useState<SortId>('popular');
+  const [page, setPage] = useState(1);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
+  const filtered = useMemo(
+    () => sortProducts(applyFilters(products, applied), sort),
+    [products, applied, sort],
+  );
+  const paged = pageOf(filtered, page);
+
+  return (
+    <main className={`wrap ${styles.page}`}>
+      <Breadcrumbs
+        items={[
+          { label: 'Главная', href: '/' },
+          { label: style.name },
+        ]}
+      />
+      <div className={styles.layout}>
+        <div className={filtersOpen ? styles.panelOpen : styles.panel}>
+          <FilterGroup
+            value={draft}
+            onChange={setDraft}
+            onApply={() => {
+              setApplied(draft);
+              setPage(1);
+              setFiltersOpen(false);
+            }}
+          />
+        </div>
+        <section>
+          <div className={styles.toolbar}>
+            <h1>{style.name}</h1>
+            <button
+              type='button'
+              className={styles.openFilters}
+              onClick={() => setFiltersOpen(true)}
+            >
+              Фильтры
+            </button>
+            <p>
+              {paged.total === 0
+                ? 'Ничего не найдено'
+                : `Показано ${paged.from}–${paged.to} из ${paged.total}`}
+            </p>
+            <label>
+              Сортировка
+              <select
+                aria-label='Сортировка'
+                value={sort}
+                onChange={(event) => setSort(event.target.value as SortId)}
+              >
+                <option value='popular'>Популярные</option>
+                <option value='price-asc'>Сначала дешевле</option>
+                <option value='price-desc'>Сначала дороже</option>
+              </select>
+            </label>
+          </div>
+          {paged.total === 0 ? (
+            <p>Ничего не найдено</p>
+          ) : (
+            <ul className={styles.grid}>
+              {paged.items.map((product) => (
+                <li key={product.id}>
+                  <ProductCard product={product} />
+                </li>
+              ))}
+            </ul>
+          )}
+          <Pagination
+            page={paged.page}
+            pageCount={paged.pageCount}
+            onPage={setPage}
+          />
+        </section>
+      </div>
+    </main>
+  );
+}

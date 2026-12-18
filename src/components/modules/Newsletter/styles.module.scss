@@ -1,0 +1,27 @@
+.form {
+  // box model
+  display: grid;
+  gap: 0.75rem;
+
+  h2 {
+    // typography
+    color: var(--white);
+    font-size: 1.5rem;
+  }
+
+  span {
+    // typography
+    color: var(--white);
+  }
+
+  input {
+    // visual
+    background: var(--white);
+    color: var(--black);
+  }
+
+  p {
+    // typography
+    color: var(--white);
+  }
+}

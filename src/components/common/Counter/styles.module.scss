@@ -1,0 +1,20 @@
+.counter {
+  // box model
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4rem;
+
+  // visual
+  background: var(--canvas);
+
+  button {
+    // box model
+    border: 0;
+
+    // visual
+    background: transparent;
+    cursor: pointer;
+  }
+}

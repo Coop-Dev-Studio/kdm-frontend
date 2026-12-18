@@ -1,0 +1,169 @@
+@use 'styles/mixins' as *;
+
+.header {
+  // box model
+  border-bottom: 1px solid var(--line);
+}
+
+.inner {
+  // box model
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  width: min(100% - 2rem, var(--max));
+  margin-inline: auto;
+  padding-block: 1rem;
+
+  @include atTablet768 {
+    // box model
+    width: min(100% - 4rem, var(--max));
+  }
+}
+
+.logo {
+  // box model
+  display: block;
+  margin-right: auto;
+
+  @include atTablet768 {
+    // box model
+    margin-right: 0;
+  }
+}
+
+.menu {
+  // box model
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+
+  // visual
+  background: transparent;
+  cursor: pointer;
+
+  @include atTablet768 {
+    // box model
+    display: none;
+  }
+}
+
+.nav,
+.navOpen {
+  // box model
+  display: none;
+  gap: 1.25rem;
+  align-items: center;
+
+  button {
+    // box model
+    padding: 0;
+    border: 0;
+
+    // typography
+    color: inherit;
+
+    // visual
+    background: transparent;
+    cursor: pointer;
+  }
+}
+
+.navOpen {
+  // positioning
+  position: absolute;
+  z-index: 2;
+  top: 6.5rem;
+  left: 0;
+  right: 0;
+
+  // box model
+  display: grid;
+  padding: 1rem;
+
+  // visual
+  background: var(--white);
+}
+
+.nav {
+  @include atTablet768 {
+    // box model
+    display: flex;
+  }
+}
+
+.search {
+  // box model
+  display: none;
+  gap: 0.5rem;
+  align-items: center;
+  flex: 1;
+  padding: 0.65rem 1rem;
+  border-radius: 4rem;
+
+  // visual
+  background: var(--canvas);
+
+  input {
+    // box model
+    width: 100%;
+    border: 0;
+
+    // visual
+    background: transparent;
+    outline: none;
+  }
+
+  @include atTablet768 {
+    // box model
+    display: flex;
+  }
+}
+
+.actions {
+  // box model
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+
+  button {
+    // box model
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+
+    // visual
+    background: transparent;
+    cursor: pointer;
+  }
+}
+
+.cart {
+  // positioning
+  position: relative;
+
+  // box model
+  display: grid;
+  place-items: center;
+
+  span {
+    // positioning
+    position: absolute;
+    top: -0.4rem;
+    right: -0.5rem;
+
+    // box model
+    min-width: 1.1rem;
+    padding: 0 0.2rem;
+    border-radius: 999px;
+
+    // typography
+    color: var(--white);
+    font-size: 0.7rem;
+    text-align: center;
+
+    // visual
+    background: var(--black);
+  }
+}

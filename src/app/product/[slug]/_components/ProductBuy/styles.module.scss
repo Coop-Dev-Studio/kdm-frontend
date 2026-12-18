@@ -1,0 +1,42 @@
+@use 'styles/mixins' as *;
+
+.buy {
+  // box model
+  display: grid;
+  gap: 1.5rem;
+
+  @include atTablet768 {
+    // css grid
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+
+  h1 {
+    // typography
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+  }
+}
+
+.tabs {
+  @include atTablet768 {
+    // css grid
+    grid-column: 1 / -1;
+  }
+}
+
+.label {
+  // box model
+  margin-top: 1rem;
+
+  // typography
+  font-weight: 500;
+}
+
+.row,
+.actions {
+  // box model
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}

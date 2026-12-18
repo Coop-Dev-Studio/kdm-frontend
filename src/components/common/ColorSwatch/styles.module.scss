@@ -1,0 +1,16 @@
+.swatch {
+  // box model
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+
+  // visual
+  cursor: pointer;
+}
+
+.pressed {
+  // box model
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+}

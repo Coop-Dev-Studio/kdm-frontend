@@ -1,0 +1,55 @@
+@use 'styles/mixins' as *;
+
+.button {
+  // box model
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.75rem 2rem;
+  border-radius: 4rem;
+
+  // typography
+  font-weight: 500;
+
+  // visual
+  cursor: pointer;
+
+  @include hover {
+    // visual
+    opacity: 0.85;
+  }
+}
+
+.primary {
+  // box model
+  border: 0;
+
+  // typography
+  color: var(--white);
+
+  // visual
+  background: var(--black);
+}
+
+.light {
+  // box model
+  border: 0;
+
+  // typography
+  color: var(--black);
+
+  // visual
+  background: var(--white);
+}
+
+.outline {
+  // box model
+  border: 1px solid var(--line);
+
+  // typography
+  color: var(--black);
+
+  // visual
+  background: var(--white);
+}

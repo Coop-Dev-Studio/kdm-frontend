@@ -1,0 +1,61 @@
+@use 'styles/mixins' as *;
+
+.section {
+  // box model
+  display: grid;
+  gap: 1.5rem;
+}
+
+.head {
+  // box model
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
+  h2 {
+    // typography
+    font-size: 2rem;
+  }
+
+  button {
+    // box model
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-left: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+
+    // visual
+    background: var(--white);
+    cursor: pointer;
+  }
+}
+
+.viewport {
+  // visual
+  overflow: hidden;
+}
+
+.row {
+  // box model
+  display: flex;
+
+  li {
+    // box model
+    flex: 0 0 88%;
+    display: grid;
+    gap: 0.6rem;
+    margin-right: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+
+    @include atTablet768 {
+      // box model
+      flex-basis: 32%;
+    }
+  }
+}

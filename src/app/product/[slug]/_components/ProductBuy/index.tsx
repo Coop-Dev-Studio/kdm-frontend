@@ -1,0 +1,121 @@
+'use client';
+
+import { useState } from 'react';
+import Button from '@/components/common/Button';
+import ColorSwatch from '@/components/common/ColorSwatch';
+import Counter from '@/components/common/Counter';
+import Price from '@/components/common/Price';
+import Rating from '@/components/common/Rating';
+import SizePill from '@/components/common/SizePill';
+import Tabs from '@/components/common/Tabs';
+import ProductGallery from '@/components/modules/ProductGallery';
+import ReviewList from '@/components/modules/ReviewList';
+import { colorOptions, faqs, sizeOptions } from '@/mocks/catalog';
+import { reviewsFor } from '@/mocks/reviews';
+import { useCartStore } from '@/store/cart';
+import type { Product } from '@/types/catalog';
+import styles from './styles.module.scss';
+
+export default function ProductBuy({ product }: { product: Product }) {
+  const [color, setColor] = useState(product.colors[0]);
+  const [size, setSize] = useState(product.sizes[2] ?? product.sizes[0]);
+  const [quantity, setQuantity] = useState(1);
+  const addLine = useCartStore((state) => state.addLine);
+  const reviews = reviewsFor(product.id);
+
+  return (
+    <div className={styles.buy}>
+      <ProductGallery images={product.images} name={product.name} />
+      <div>
+        <h1>{product.name}</h1>
+        <Rating value={product.rating} count={product.reviewCount} />
+        <Price
+          price={product.price}
+          previousPrice={product.previousPrice}
+          discountPercent={product.discountPercent}
+        />
+        <p className={styles.label}>Цвет</p>
+        <div className={styles.row}>
+          {product.colors.map((id) => {
+            const option = colorOptions.find((item) => item.id === id);
+            if (!option) return null;
+            return (
+              <ColorSwatch
+                key={id}
+                label={option.label}
+                hex={option.hex}
+                pressed={color === id}
+                onClick={() => setColor(id)}
+              />
+            );
+          })}
+        </div>
+        <p className={styles.label}>Размер</p>
+        <div className={styles.row}>
+          {product.sizes.slice(0, 6).map((id) => {
+            const option = sizeOptions.find((item) => item.id === id);
+            if (!option) return null;
+            return (
+              <SizePill
+                key={id}
+                label={option.label}
+                pressed={size === id}
+                onClick={() => setSize(id)}
+              />
+            );
+          })}
+        </div>
+        <div className={styles.actions}>
+          <Counter value={quantity} onChange={setQuantity} />
+          <Button
+            type='button'
+            onClick={() =>
+              addLine({
+                productId: product.id,
+                slug: product.slug,
+                name: product.name,
+                color,
+                size,
+                price: product.price,
+                quantity,
+                image: product.image,
+              })
+            }
+          >
+            В корзину
+          </Button>
+        </div>
+      </div>
+      <div className={styles.tabs}>
+        <Tabs
+          items={[
+            {
+              id: 'details',
+              label: 'Детали',
+              content: <p>{product.description}</p>,
+            },
+            {
+              id: 'reviews',
+              label: 'Отзывы',
+              content: <ReviewList items={reviews} />,
+            },
+            {
+              id: 'faq',
+              label: 'Вопросы',
+              content: (
+                <ul>
+                  {faqs.map((item) => (
+                    <li key={item.question}>
+                      <strong>{item.question}</strong>
+                      <p>{item.answer}</p>
+                    </li>
+                  ))}
+                </ul>
+              ),
+            },
+          ]}
+        />
+      </div>
+    </div>
+  );
+}

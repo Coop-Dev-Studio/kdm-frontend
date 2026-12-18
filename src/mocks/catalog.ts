@@ -1,0 +1,418 @@
+import type {
+  ColorId,
+  Product,
+  ProductCategory,
+  SizeId,
+  Style,
+  StyleSlug,
+} from '@/types/catalog';
+
+const sizes: SizeId[] = [
+  'xxs',
+  'xs',
+  's',
+  'm',
+  'l',
+  'xl',
+  'xxl',
+  '3xl',
+  '4xl',
+];
+
+export const categoryOptions: { id: ProductCategory; label: string }[] = [
+  { id: 'tshirts', label: 'Футболки' },
+  { id: 'shirts', label: 'Рубашки' },
+  { id: 'jeans', label: 'Джинсы' },
+  { id: 'shorts', label: 'Шорты' },
+  { id: 'hoodies', label: 'Худи' },
+];
+
+export const colorOptions: { id: ColorId; label: string; hex: string }[] = [
+  { id: 'black', label: 'Чёрный', hex: '#000000' },
+  { id: 'white', label: 'Белый', hex: '#ffffff' },
+  { id: 'red', label: 'Красный', hex: '#ff3333' },
+  { id: 'blue', label: 'Синий', hex: '#063af5' },
+  { id: 'green', label: 'Зелёный', hex: '#00c12b' },
+  { id: 'yellow', label: 'Жёлтый', hex: '#f5dd06' },
+  { id: 'orange', label: 'Оранжевый', hex: '#f57906' },
+  { id: 'pink', label: 'Розовый', hex: '#f506a4' },
+  { id: 'purple', label: 'Фиолетовый', hex: '#7d06f5' },
+  { id: 'beige', label: 'Бежевый', hex: '#f0d5a8' },
+];
+
+export const sizeOptions: { id: SizeId; label: string }[] = [
+  { id: 'xxs', label: 'XXS' },
+  { id: 'xs', label: 'XS' },
+  { id: 's', label: 'S' },
+  { id: 'm', label: 'M' },
+  { id: 'l', label: 'L' },
+  { id: 'xl', label: 'XL' },
+  { id: 'xxl', label: 'XXL' },
+  { id: '3xl', label: '3XL' },
+  { id: '4xl', label: '4XL' },
+];
+
+export const styles: Style[] = [
+  { slug: 'casual', name: 'Повседневный', image: '/kdm/styles/casual.jpg' },
+  { slug: 'formal', name: 'Деловой', image: '/kdm/styles/formal.jpg' },
+  { slug: 'party', name: 'Вечеринка', image: '/kdm/styles/party.jpg' },
+  { slug: 'gym', name: 'Спортзал', image: '/kdm/styles/gym.jpg' },
+];
+
+export const payments = [
+  { name: 'Visa', src: '/kdm/pay/visa.svg' },
+  { name: 'Mastercard', src: '/kdm/pay/mastercard.svg' },
+  { name: 'PayPal', src: '/kdm/pay/paypal.svg' },
+  { name: 'Apple Pay', src: '/kdm/pay/apple.svg' },
+  { name: 'Google Pay', src: '/kdm/pay/google.svg' },
+];
+
+export const homeReviews = [
+  {
+    id: 'r1',
+    author: 'Алексей К.',
+    rating: 5,
+    text: 'Ткань плотная, размер сел как в таблице. Заказывал второй раз.',
+  },
+  {
+    id: 'r2',
+    author: 'Мария С.',
+    rating: 4,
+    text: 'Джинсы чуть узкие в бедре, но после стирки сели хорошо.',
+  },
+  {
+    id: 'r3',
+    author: 'Игорь П.',
+    rating: 5,
+    text: 'Худи тёплое, цвет как на фото. Доставка без сюрпризов.',
+  },
+];
+
+export const faqs = [
+  {
+    question: 'Как выбрать размер?',
+    answer: 'Ориентируйтесь на обхват груди и талии в карточке товара.',
+  },
+  {
+    question: 'Можно ли вернуть вещь?',
+    answer: 'Да, в течение 14 дней, если бирки на месте.',
+  },
+  {
+    question: 'Из чего сшито?',
+    answer: 'Состав указан во вкладке «Детали» у каждого товара.',
+  },
+];
+
+const tee = '/kdm/products/tee.jpg';
+const jeans = '/kdm/products/jeans.jpg';
+const shirt = '/kdm/products/shirt.jpg';
+const striped = '/kdm/products/striped.jpg';
+const graphic = '/kdm/products/graphic.jpg';
+const shorts = '/kdm/products/shorts.jpg';
+const hoodie = '/kdm/products/hoodie.jpg';
+const formal = '/kdm/products/formal.jpg';
+
+function item(
+  partial: Omit<Product, 'sizes' | 'images'> & { images?: string[] },
+): Product {
+  return {
+    ...partial,
+    sizes,
+    images: partial.images ?? [partial.image, shirt, tee],
+  };
+}
+
+export const products: Product[] = [
+  item({
+    id: 'p1',
+    slug: 'futbolka-s-tesmoy',
+    name: 'Футболка с тесьмой',
+    price: 12000,
+    style: 'casual',
+    category: 'tshirts',
+    colors: ['black', 'white', 'beige'],
+    rating: 4.5,
+    reviewCount: 128,
+    image: tee,
+    description: 'Плотная хлопковая футболка с контрастной тесьмой на плечах.',
+    arrival: true,
+    top: false,
+  }),
+  item({
+    id: 'p2',
+    slug: 'dzhinsy-skinny',
+    name: 'Джинсы скинни',
+    price: 24000,
+    previousPrice: 30000,
+    discountPercent: 20,
+    style: 'casual',
+    category: 'jeans',
+    colors: ['blue', 'black'],
+    rating: 4.2,
+    reviewCount: 96,
+    image: jeans,
+    description: 'Узкие джинсы со средней посадкой и небольшим стретчем.',
+    arrival: true,
+    top: false,
+  }),
+  item({
+    id: 'p3',
+    slug: 'rubashka-v-kletku',
+    name: 'Рубашка в клетку',
+    price: 18000,
+    style: 'casual',
+    category: 'shirts',
+    colors: ['red', 'beige', 'white'],
+    rating: 4.4,
+    reviewCount: 74,
+    image: shirt,
+    description: 'Хлопковая рубашка в крупную клетку, прямой крой.',
+    arrival: true,
+    top: false,
+  }),
+  item({
+    id: 'p4',
+    slug: 'futbolka-s-poloskami',
+    name: 'Футболка с полосками на рукаве',
+    price: 11200,
+    previousPrice: 16000,
+    discountPercent: 30,
+    style: 'casual',
+    category: 'tshirts',
+    colors: ['orange', 'black', 'white'],
+    rating: 4.6,
+    reviewCount: 210,
+    image: striped,
+    description: 'Футболка с полосатыми рукавами и гладким телом.',
+    arrival: true,
+    top: false,
+  }),
+  item({
+    id: 'p5',
+    slug: 'rubashka-v-polosku',
+    name: 'Рубашка в вертикальную полоску',
+    price: 21200,
+    previousPrice: 26500,
+    discountPercent: 20,
+    style: 'formal',
+    category: 'shirts',
+    colors: ['blue', 'white'],
+    rating: 4.8,
+    reviewCount: 64,
+    image: formal,
+    description: 'Деловая рубашка в тонкую полоску, воротник на стойке.',
+    arrival: false,
+    top: true,
+  }),
+  item({
+    id: 'p6',
+    slug: 'futbolka-s-printom',
+    name: 'Футболка с принтом',
+    price: 14500,
+    style: 'casual',
+    category: 'tshirts',
+    colors: ['green', 'black', 'pink'],
+    rating: 4.3,
+    reviewCount: 88,
+    image: graphic,
+    description: 'Футболка с графическим принтом на груди.',
+    arrival: false,
+    top: true,
+  }),
+  item({
+    id: 'p7',
+    slug: 'shorty-bermudy',
+    name: 'Шорты бермуды',
+    price: 8000,
+    style: 'casual',
+    category: 'shorts',
+    colors: ['beige', 'black', 'blue'],
+    rating: 4.1,
+    reviewCount: 41,
+    image: shorts,
+    description: 'Свободные бермуды длиной выше колена.',
+    arrival: false,
+    top: true,
+  }),
+  item({
+    id: 'p8',
+    slug: 'vycvetshie-dzhinsy',
+    name: 'Выцветшие джинсы',
+    price: 21000,
+    style: 'casual',
+    category: 'jeans',
+    colors: ['blue', 'beige'],
+    rating: 4.7,
+    reviewCount: 150,
+    image: jeans,
+    description: 'Прямые джинсы с лёгким выцветанием.',
+    arrival: false,
+    top: true,
+  }),
+  item({
+    id: 'p9',
+    slug: 'hudi-oversajz',
+    name: 'Худи оверсайз',
+    price: 22000,
+    style: 'gym',
+    category: 'hoodies',
+    colors: ['black', 'green', 'purple'],
+    rating: 4.9,
+    reviewCount: 180,
+    image: hoodie,
+    description: 'Плотное худи свободного кроя с капюшоном.',
+    arrival: false,
+    top: true,
+  }),
+  item({
+    id: 'p10',
+    slug: 'polo-delovoe',
+    name: 'Поло деловое',
+    price: 15000,
+    style: 'formal',
+    category: 'tshirts',
+    colors: ['white', 'blue', 'black'],
+    rating: 4,
+    reviewCount: 33,
+    image: formal,
+    description: 'Поло из пике для офиса и выходных.',
+    arrival: false,
+    top: false,
+  }),
+  item({
+    id: 'p11',
+    slug: 'plate-vechernee',
+    name: 'Платье вечернее',
+    price: 27000,
+    previousPrice: 30000,
+    discountPercent: 10,
+    style: 'party',
+    category: 'shirts',
+    colors: ['black', 'red', 'pink'],
+    rating: 4.6,
+    reviewCount: 52,
+    image: '/kdm/styles/party.jpg',
+    description: 'Короткое платье для вечера, гладкая ткань.',
+    arrival: true,
+    top: false,
+  }),
+  item({
+    id: 'p12',
+    slug: 'bryuki-sportivnye',
+    name: 'Брюки спортивные',
+    price: 9000,
+    style: 'gym',
+    category: 'jeans',
+    colors: ['black', 'green'],
+    rating: 4.2,
+    reviewCount: 47,
+    image: shorts,
+    description: 'Лёгкие спортивные брюки с мягким поясом.',
+    arrival: false,
+    top: false,
+  }),
+  item({
+    id: 'p13',
+    slug: 'pidzhak',
+    name: 'Пиджак',
+    price: 45000,
+    style: 'formal',
+    category: 'hoodies',
+    colors: ['black', 'beige'],
+    rating: 4.5,
+    reviewCount: 21,
+    image: formal,
+    description: 'Однобортный пиджак на каждый день.',
+    arrival: false,
+    top: false,
+  }),
+  item({
+    id: 'p14',
+    slug: 'futbolka-bazovaya',
+    name: 'Футболка базовая',
+    price: 5000,
+    style: 'casual',
+    category: 'tshirts',
+    colors: ['white', 'black', 'yellow'],
+    rating: 4,
+    reviewCount: 300,
+    image: tee,
+    description: 'Базовая футболка без принта.',
+    arrival: false,
+    top: false,
+  }),
+  item({
+    id: 'p15',
+    slug: 'dzhinsy-pryamye',
+    name: 'Джинсы прямые',
+    price: 19000,
+    style: 'casual',
+    category: 'jeans',
+    colors: ['blue', 'black'],
+    rating: 4.4,
+    reviewCount: 77,
+    image: jeans,
+    description: 'Прямые джинсы классической посадки.',
+    arrival: false,
+    top: false,
+  }),
+  item({
+    id: 'p16',
+    slug: 'rubashka-lnyanaya',
+    name: 'Рубашка льняная',
+    price: 17000,
+    style: 'casual',
+    category: 'shirts',
+    colors: ['beige', 'white', 'blue'],
+    rating: 4.3,
+    reviewCount: 39,
+    image: shirt,
+    description: 'Льняная рубашка свободного кроя.',
+    arrival: false,
+    top: false,
+  }),
+  item({
+    id: 'p17',
+    slug: 'hudi-s-kapyushonom',
+    name: 'Худи с капюшоном',
+    price: 14000,
+    style: 'casual',
+    category: 'hoodies',
+    colors: ['purple', 'black', 'orange'],
+    rating: 4.1,
+    reviewCount: 58,
+    image: hoodie,
+    description: 'Повседневное худи с карманом-кенгуру.',
+    arrival: false,
+    top: false,
+  }),
+  item({
+    id: 'p18',
+    slug: 'shorty-sportivnye',
+    name: 'Шорты спортивные',
+    price: 7000,
+    style: 'gym',
+    category: 'shorts',
+    colors: ['green', 'black', 'yellow'],
+    rating: 3.9,
+    reviewCount: 26,
+    image: shorts,
+    description: 'Короткие шорты для зала и пробежки.',
+    arrival: false,
+    top: false,
+  }),
+];
+
+export function getStyle(slug: string) {
+  return styles.find((style) => style.slug === slug);
+}
+
+export function getProduct(slug: string) {
+  return products.find((product) => product.slug === slug);
+}
+
+export function productsByStyle(slug: StyleSlug) {
+  return products.filter((product) => product.style === slug);
+}
+
+export const defaultCategory = 'casual' satisfies StyleSlug;
