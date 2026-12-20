@@ -1,15 +1,26 @@
+@use 'styles/mixins' as *;
+
 .pill {
   // box model
-  min-width: 3rem;
-  padding: 0.6rem 0.8rem;
+  min-width: 4.5rem;
+  padding: 0.7rem 1.15rem;
+
+  // typography
+  color: var(--muted);
 
   // border
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: 4rem;
 
   // visual
   background: var(--canvas);
   cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  @include hover {
+    // visual
+    background: #e6e4e5;
+  }
 }
 
 .pressed {
@@ -18,4 +29,10 @@
 
   // visual
   background: var(--black);
+
+  @include hover {
+    // visual
+    background: var(--black);
+    opacity: 0.88;
+  }
 }

@@ -18,6 +18,7 @@ import {
 } from '@/lib/catalog';
 
 // Components
+import { SlidersHorizontal, X } from 'lucide-react';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import Pagination from '@/components/common/Pagination';
 import FilterGroup from '@/components/modules/FilterGroup';
@@ -52,6 +53,15 @@ function CategoryView(props: CategoryViewProps) {
       />
       <div className={styles.layout}>
         <div className={filtersOpen ? styles.panelOpen : styles.panel}>
+          {filtersOpen ? (
+            <button
+              type='button'
+              aria-label='Закрыть фильтры'
+              onClick={() => setFiltersOpen(false)}
+            >
+              <X />
+            </button>
+          ) : null}
           <FilterGroup
             value={draft}
             onChange={setDraft}
@@ -65,13 +75,6 @@ function CategoryView(props: CategoryViewProps) {
         <section>
           <div className={styles.toolbar}>
             <h1>{style.name}</h1>
-            <button
-              type='button'
-              className={styles.openFilters}
-              onClick={() => setFiltersOpen(true)}
-            >
-              Фильтры
-            </button>
             <p>
               {paged.total === 0
                 ? 'Ничего не найдено'
@@ -89,6 +92,14 @@ function CategoryView(props: CategoryViewProps) {
                 <option value='price-desc'>Сначала дороже</option>
               </select>
             </label>
+            <button
+              type='button'
+              className={styles.openFilters}
+              aria-label='Фильтры'
+              onClick={() => setFiltersOpen(true)}
+            >
+              <SlidersHorizontal size={18} />
+            </button>
           </div>
           {paged.total === 0 ? (
             <p>Ничего не найдено</p>
@@ -101,11 +112,13 @@ function CategoryView(props: CategoryViewProps) {
               ))}
             </ul>
           )}
-          <Pagination
-            page={paged.page}
-            pageCount={paged.pageCount}
-            onPage={setPage}
-          />
+          <div className={styles.pager}>
+            <Pagination
+              page={paged.page}
+              pageCount={paged.pageCount}
+              onPage={setPage}
+            />
+          </div>
         </section>
       </div>
     </main>

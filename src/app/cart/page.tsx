@@ -33,7 +33,7 @@ function CartPage() {
         </div>
       ) : (
         <div className={styles.layout}>
-          <div>
+          <div className={styles.lines}>
             {lines.map((line) => (
               <CartLine
                 key={line.lineId}

@@ -1,26 +1,27 @@
 .price {
   // box model
   display: flex;
-  gap: 0.5rem;
+  gap: 0.55rem;
 
   // flexbox
   flex-wrap: wrap;
   align-items: center;
 
   // typography
+  font-size: 1.15rem;
   font-weight: 700;
 
   s {
     // typography
     color: var(--muted);
-    font-weight: 400;
+    font-weight: 700;
   }
 }
 
 .percent {
   // box model
   width: fit-content;
-  padding: 0.15rem 0.55rem;
+  padding: 0.2rem 0.6rem;
 
   // flexbox
   flex: 0 0 auto;

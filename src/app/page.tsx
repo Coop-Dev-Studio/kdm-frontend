@@ -7,13 +7,14 @@ import { defaultCategory, products } from '@/mocks/catalog';
 // Components
 import ProductRow from '@/components/modules/ProductRow';
 import Hero from './_components/Hero';
-import HomeReviews from './_components/HomeReviews';
 
 const catalogHref = `/category/${defaultCategory}`;
 
 function HomePage() {
   const arrivals = products.filter((product) => product.arrival).slice(0, 4);
   const tops = products.filter((product) => product.top).slice(0, 4);
+  const shown = new Set([...arrivals, ...tops].map((product) => product.id));
+  const more = products.filter((product) => !shown.has(product.id)).slice(0, 4);
 
   return (
     <main>
@@ -21,7 +22,7 @@ function HomePage() {
       <div className={`wrap ${styles.stack}`}>
         <ProductRow title='Новинки' products={arrivals} href={catalogHref} />
         <ProductRow title='Хиты' products={tops} href={catalogHref} />
-        <HomeReviews />
+        <ProductRow title='Ещё модели' products={more} href={catalogHref} />
       </div>
     </main>
   );

@@ -5,7 +5,7 @@ import styles from './page.module.scss';
 import { notFound } from 'next/navigation';
 
 // Mocks
-import { getProduct, getStyle } from '@/mocks/catalog';
+import { getProduct, getStyle, productsByStyle } from '@/mocks/catalog';
 
 // Components
 import Breadcrumbs from '@/components/common/Breadcrumbs';
@@ -21,6 +21,9 @@ async function ProductPage(props: ProductPageProps) {
   const product = getProduct(slug);
   if (!product) notFound();
   const style = getStyle(product.style);
+  const related = productsByStyle(product.style)
+    .filter((item) => item.id !== product.id)
+    .slice(0, 4);
 
   return (
     <main className={`wrap ${styles.page}`}>
@@ -34,7 +37,7 @@ async function ProductPage(props: ProductPageProps) {
           { label: product.name },
         ]}
       />
-      <ProductBuy product={product} />
+      <ProductBuy product={product} related={related} />
     </main>
   );
 }

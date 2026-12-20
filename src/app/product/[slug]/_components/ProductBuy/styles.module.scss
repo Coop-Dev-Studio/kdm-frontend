@@ -5,42 +5,117 @@
   display: grid;
   gap: 1.5rem;
 
-  @include atTablet768 {
+  @include atDesktopS {
     // css grid
-    grid-template-columns: 1.1fr 0.9fr;
-  }
-
-  h1 {
-    // box model
-    margin-bottom: 0.5rem;
-
-    // typography
-    font-size: 2rem;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 2.5rem;
+    align-items: start;
   }
 }
 
-.tabs {
-  @include atTablet768 {
-    // css grid
-    grid-column: 1 / -1;
+.info {
+  h1 {
+    // box model
+    margin-bottom: 0.65rem;
+
+    // typography
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+
+    @include atTablet768 {
+      // typography
+      font-size: 2.4rem;
+    }
   }
+}
+
+.lead {
+  // box model
+  margin-top: 0.85rem;
+  padding-bottom: 1.15rem;
+
+  // typography
+  color: var(--muted);
+
+  // border
+  border-bottom: 1px solid var(--line);
 }
 
 .label {
   // box model
-  margin-top: 1rem;
+  margin-top: 1.15rem;
 
   // typography
-  font-weight: 500;
+  color: var(--muted);
 }
 
 .row,
 .actions {
   // box model
   display: flex;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
 
   // flexbox
   flex-wrap: wrap;
+  align-items: center;
+}
+
+.actions {
+  // box model
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+
+  // border
+  border-top: 1px solid var(--line);
+
+  button:last-child {
+    // flexbox
+    flex: 1;
+  }
+}
+
+.tabs,
+.related {
+  @include atDesktopS {
+    // css grid
+    grid-column: 1 / -1;
+  }
+}
+
+.details {
+  // typography
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.related {
+  // box model
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 1.5rem;
+
+  h2 {
+    // typography
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  ul {
+    // box model
+    display: grid;
+    gap: 1rem;
+
+    // css grid
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    @include atDesktopS {
+      // css grid
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
 }

@@ -2,22 +2,74 @@
 @use 'styles/mixins' as *;
 
 html {
-  // typography
-  font-size: 16px;
-}
-
-body {
-  // box model
-  min-height: 100vh;
+  // positioning
+  position: relative;
 
   // typography
   color: var(--black);
-  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
   font-weight: 400;
   line-height: 1.5;
 
   // visual
-  background: var(--white);
+  background-color: var(--white);
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  // positioning
+  position: relative;
+
+  // box model
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+
+  // flexbox
+  flex-direction: column;
+
+  // typography
+  font-family: var(--font-inter), sans-serif;
+  text-rendering: geometricPrecision;
+
+  // visual
+  overflow-x: hidden;
+}
+
+img {
+  // box model
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  // typography
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  // box model
+  margin: 0;
+}
+
+ul {
+  // box model
+  margin: 0;
+  padding: 0;
+
+  // visual
+  list-style: none;
+}
+
+a {
+  // typography
+  color: inherit;
+  text-decoration: none;
 }
 
 .wrap {
@@ -28,5 +80,48 @@ body {
   @include atTablet768 {
     // box model
     width: min(100% - 4rem, var(--max));
+  }
+
+  @include atDesktopS {
+    // box model
+    width: min(100% - 12.5rem, var(--max));
+  }
+}
+
+// Utility classes
+.nowrap {
+  // typography
+  white-space: nowrap;
+}
+
+.mobileOnly {
+  @include atDesktopS {
+    // box model
+    display: none !important;
+  }
+}
+
+.tablet-only {
+  // box model
+  display: none;
+
+  @include atTablet {
+    // box model
+    display: block !important;
+  }
+
+  @include atDesktopS {
+    // box model
+    display: none;
+  }
+}
+
+.desktopOnly {
+  // box model
+  display: none !important;
+
+  @include atDesktopS {
+    // box model
+    display: block !important;
   }
 }

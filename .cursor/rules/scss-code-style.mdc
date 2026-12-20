@@ -14,7 +14,7 @@ Group properties with comments, blank line between groups. Typical order:
 
 - `display` belongs in `box model`
 - Grid tracks go in `css grid`; this project uses shorthand `gap`
-- Breakpoints only via mixins (`atTablet768`, `hover`). Inside `@include`, use the same group comments — only for properties that change
+- Breakpoints only via mixins (`atMobile`, `atMobileM`, `atTablet`, `atTablet768`, `atDesktopS`, `atDesktopM`, `atDesktopL`, `hover`). Inside `@include`, use the same group comments — only for properties that change
 - Prefer CSS for layout; do not change JSX if styles are enough
 - Follow the neighboring file for padding shorthand vs longhand (this project often uses shorthand)
 

@@ -20,12 +20,14 @@ function ProductCard(props: ProductCardProps) {
   return (
     <article className={styles.card} data-testid='product-card'>
       <Link href={`/product/${product.slug}`}>
-        <Image
-          src={product.image}
-          alt={product.name}
-          width={400}
-          height={400}
-        />
+        <span className={styles.photo}>
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            sizes='(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 295px'
+          />
+        </span>
         <h3>{product.name}</h3>
         <Rating value={product.rating} />
         <Price

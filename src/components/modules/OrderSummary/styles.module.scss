@@ -1,19 +1,46 @@
+@use 'styles/mixins' as *;
+
 .summary {
   // box model
   display: grid;
-  gap: 0.75rem;
-  padding: 1.25rem;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.35rem 1.4rem 1.5rem;
 
   // border
   border: 1px solid var(--line);
   border-radius: 1.25rem;
 
+  h2 {
+    // typography
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+
   p {
     // box model
     display: flex;
+    gap: 1rem;
 
     // flexbox
     justify-content: space-between;
+    align-items: baseline;
+
+    // typography
+    color: var(--muted);
+
+    span:last-child,
+    strong {
+      // typography
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+  }
+
+  p:last-of-type,
+  strong {
+    // typography
+    color: var(--black);
   }
 
   form {
@@ -21,13 +48,17 @@
     display: flex;
     gap: 0.5rem;
 
+    // flexbox
+    flex-wrap: wrap;
+
     input {
       // box model
       min-width: 0;
+      min-height: 3rem;
       padding: 0.75rem 1rem;
 
       // flexbox
-      flex: 1;
+      flex: 1 1 10rem;
 
       // border
       border: 0;
@@ -35,6 +66,17 @@
 
       // visual
       background: var(--canvas);
+      transition: box-shadow 0.2s ease;
+
+      &:focus {
+        // visual
+        box-shadow: 0 0 0 2px var(--black);
+      }
     }
+  }
+
+  > button {
+    // box model
+    width: 100%;
   }
 }

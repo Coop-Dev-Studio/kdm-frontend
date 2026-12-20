@@ -3,7 +3,7 @@
 .section {
   // box model
   display: grid;
-  gap: 1.5rem;
+  gap: 1.75rem;
 }
 
 .head {
@@ -18,6 +18,13 @@
   h2 {
     // typography
     font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+
+    @include atTablet768 {
+      // typography
+      font-size: 2.75rem;
+    }
   }
 
   button {
@@ -52,9 +59,9 @@
   li {
     // box model
     display: grid;
-    gap: 0.6rem;
-    margin-right: 1rem;
-    padding: 1.5rem;
+    gap: 0.7rem;
+    margin-right: 1.25rem;
+    padding: 1.6rem 1.5rem;
 
     // flexbox
     flex: 0 0 88%;
@@ -65,7 +72,17 @@
 
     @include atTablet768 {
       // flexbox
+      flex-basis: 46%;
+    }
+
+    @include atDesktopS {
+      // flexbox
       flex-basis: 32%;
     }
+  }
+
+  p {
+    // typography
+    color: var(--muted);
   }
 }
