@@ -10,8 +10,10 @@ Read the file top to bottom. Group imports with comments, blank line between gro
 
 Typical order:
 
-`Types & Interfaces` → `Styles` → `Hooks` → `Utils` / `API` / `Actions` → `Config` / `Content` → `Components` → `Assets`
+`Types & Interfaces` → `Styles` → `Hooks` → `Utils` / `API` / `Actions` → `Config` → `Mocks` → `Components` → `Assets`
 
+- `// Config` is for configs only (`next/font`, env, app constants)
+- `// Mocks` is for imports from `@/mocks/*` only
 - `'use client'` first, then a blank line, then imports
 - Labels: `Types`, `Interfaces`, or `Types & Interfaces` — match the neighboring file
 - `clsx` goes with `Styles`

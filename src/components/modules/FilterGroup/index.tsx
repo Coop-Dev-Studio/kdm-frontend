@@ -13,7 +13,7 @@ import styles from './styles.module.scss';
 // Utils
 import { PRICE_MAX, PRICE_MIN } from '@/lib/catalog';
 
-// Config / Content
+// Mocks
 import {
   categoryOptions,
   colorOptions,

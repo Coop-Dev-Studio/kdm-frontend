@@ -10,7 +10,7 @@ import styles from './styles.module.scss';
 import { useState } from 'react';
 import { useCartStore } from '@/store/cart';
 
-// Config / Content
+// Mocks
 import { colorOptions, faqs, sizeOptions } from '@/mocks/catalog';
 import { reviewsFor } from '@/mocks/reviews';
 

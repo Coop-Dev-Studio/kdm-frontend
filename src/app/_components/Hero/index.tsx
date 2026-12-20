@@ -1,7 +1,7 @@
 // Styles
 import styles from './styles.module.scss';
 
-// Config / Content
+// Mocks
 import { defaultCategory } from '@/mocks/catalog';
 
 // Components

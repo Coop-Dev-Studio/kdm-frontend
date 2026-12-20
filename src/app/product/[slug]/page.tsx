@@ -4,7 +4,7 @@ import styles from './page.module.scss';
 // Utils
 import { notFound } from 'next/navigation';
 
-// Config / Content
+// Mocks
 import { getProduct, getStyle } from '@/mocks/catalog';
 
 // Components

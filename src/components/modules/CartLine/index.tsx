@@ -9,7 +9,7 @@ import styles from './styles.module.scss';
 // Utils
 import { formatPrice } from '@/lib/format-price';
 
-// Config / Content
+// Mocks
 import { colorOptions, sizeOptions } from '@/mocks/catalog';
 
 // Components

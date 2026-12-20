@@ -7,7 +7,7 @@ import styles from './styles.module.scss';
 import { useState } from 'react';
 import { useCartStore } from '@/store/cart';
 
-// Config / Content
+// Mocks
 import { defaultCategory } from '@/mocks/catalog';
 
 // Components

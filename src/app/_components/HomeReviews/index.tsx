@@ -6,7 +6,7 @@ import styles from './styles.module.scss';
 // Hooks
 import useEmblaCarousel from 'embla-carousel-react';
 
-// Config / Content
+// Mocks
 import { homeReviews } from '@/mocks/catalog';
 
 // Components

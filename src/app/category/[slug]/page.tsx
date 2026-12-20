@@ -1,7 +1,7 @@
 // Utils
 import { notFound } from 'next/navigation';
 
-// Config / Content
+// Mocks
 import { getStyle, productsByStyle } from '@/mocks/catalog';
 
 // Components

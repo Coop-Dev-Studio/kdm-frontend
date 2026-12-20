@@ -1,7 +1,7 @@
 // Styles
 import styles from './styles.module.scss';
 
-// Config / Content
+// Mocks
 import { payments } from '@/mocks/catalog';
 
 // Components

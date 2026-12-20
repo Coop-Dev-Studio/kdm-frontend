@@ -6,7 +6,7 @@ import styles from './page.module.scss';
 // Hooks
 import { useCartStore } from '@/store/cart';
 
-// Config / Content
+// Mocks
 import { defaultCategory } from '@/mocks/catalog';
 
 // Components
