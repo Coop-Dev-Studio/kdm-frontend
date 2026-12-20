@@ -28,8 +28,10 @@
   }
 
   h2 {
-    // typography
+    // box model
     margin-bottom: 0.75rem;
+
+    // typography
     font-size: 1rem;
   }
 
@@ -44,10 +46,12 @@
   button {
     // box model
     padding: 0;
-    border: 0;
 
     // typography
     color: #ffffff99;
+
+    // border
+    border: 0;
 
     // visual
     background: transparent;
@@ -64,10 +68,14 @@
   // box model
   display: flex;
   gap: 1rem;
-  justify-content: space-between;
-  align-items: center;
   margin-top: 2rem;
   padding-top: 1rem;
+
+  // flexbox
+  justify-content: space-between;
+  align-items: center;
+
+  // border
   border-top: 1px solid #ffffff22;
 
   ul {

@@ -15,9 +15,11 @@
   }
 
   input {
+    // typography
+    color: var(--black);
+
     // visual
     background: var(--white);
-    color: var(--black);
   }
 
   p {

@@ -1,26 +1,35 @@
 'use client';
 
+// Types & Interfaces
+import type { Product, SortId, Style } from '@/types/catalog';
+
+// Styles
+import styles from './styles.module.scss';
+
+// Hooks
 import { useMemo, useState } from 'react';
-import Breadcrumbs from '@/components/common/Breadcrumbs';
-import Pagination from '@/components/common/Pagination';
-import FilterGroup from '@/components/modules/FilterGroup';
-import ProductCard from '@/components/modules/ProductCard';
+
+// Utils
 import {
   applyFilters,
   emptyFilters,
   pageOf,
   sortProducts,
 } from '@/lib/catalog';
-import type { Product, SortId, Style } from '@/types/catalog';
-import styles from './styles.module.scss';
 
-export default function CategoryView({
-  style,
-  products,
-}: {
+// Components
+import Breadcrumbs from '@/components/common/Breadcrumbs';
+import Pagination from '@/components/common/Pagination';
+import FilterGroup from '@/components/modules/FilterGroup';
+import ProductCard from '@/components/modules/ProductCard';
+
+interface CategoryViewProps {
   style: Style;
   products: Product[];
-}) {
+}
+
+function CategoryView(props: CategoryViewProps) {
+  const { style, products } = props;
   const [draft, setDraft] = useState(emptyFilters);
   const [applied, setApplied] = useState(emptyFilters);
   const [sort, setSort] = useState<SortId>('popular');
@@ -102,3 +111,5 @@ export default function CategoryView({
     </main>
   );
 }
+
+export default CategoryView;

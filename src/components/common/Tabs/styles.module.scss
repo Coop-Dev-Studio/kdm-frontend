@@ -3,11 +3,15 @@
   display: flex;
   gap: 1rem;
   margin-bottom: 1rem;
+
+  // border
   border-bottom: 1px solid var(--line);
 
   button {
     // box model
     padding: 0.75rem 0;
+
+    // border
     border: 0;
 
     // visual
@@ -16,10 +20,10 @@
   }
 
   button[aria-selected='true'] {
-    // box model
-    border-bottom: 2px solid var(--black);
-
     // typography
     font-weight: 700;
+
+    // border
+    border-bottom: 2px solid var(--black);
   }
 }

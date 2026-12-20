@@ -1,11 +1,16 @@
 'use client';
 
-import { useState } from 'react';
-import Button from '@/components/common/Button';
-import Input from '@/components/common/Input';
+// Styles
 import styles from './styles.module.scss';
 
-export default function Newsletter() {
+// Hooks
+import { useState } from 'react';
+
+// Components
+import Button from '@/components/common/Button';
+import Input from '@/components/common/Input';
+
+function Newsletter() {
   const [sent, setSent] = useState(false);
 
   return (
@@ -25,3 +30,5 @@ export default function Newsletter() {
     </form>
   );
 }
+
+export default Newsletter;

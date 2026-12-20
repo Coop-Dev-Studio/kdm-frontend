@@ -1,11 +1,22 @@
+// Types & Interfaces
+import type { Product } from '@/types/catalog';
+
+// Styles
+import styles from './styles.module.scss';
+
+// Components
 import Image from 'next/image';
 import Link from 'next/link';
 import Price from '@/components/common/Price';
 import Rating from '@/components/common/Rating';
-import type { Product } from '@/types/catalog';
-import styles from './styles.module.scss';
 
-export default function ProductCard({ product }: { product: Product }) {
+interface ProductCardProps {
+  product: Product;
+}
+
+function ProductCard(props: ProductCardProps) {
+  const { product } = props;
+
   return (
     <article className={styles.card} data-testid='product-card'>
       <Link href={`/product/${product.slug}`}>
@@ -26,3 +37,5 @@ export default function ProductCard({ product }: { product: Product }) {
     </article>
   );
 }
+
+export default ProductCard;

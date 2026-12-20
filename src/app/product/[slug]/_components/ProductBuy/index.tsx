@@ -1,6 +1,20 @@
 'use client';
 
+// Types & Interfaces
+import type { Product } from '@/types/catalog';
+
+// Styles
+import styles from './styles.module.scss';
+
+// Hooks
 import { useState } from 'react';
+import { useCartStore } from '@/store/cart';
+
+// Config / Content
+import { colorOptions, faqs, sizeOptions } from '@/mocks/catalog';
+import { reviewsFor } from '@/mocks/reviews';
+
+// Components
 import Button from '@/components/common/Button';
 import ColorSwatch from '@/components/common/ColorSwatch';
 import Counter from '@/components/common/Counter';
@@ -10,13 +24,13 @@ import SizePill from '@/components/common/SizePill';
 import Tabs from '@/components/common/Tabs';
 import ProductGallery from '@/components/modules/ProductGallery';
 import ReviewList from '@/components/modules/ReviewList';
-import { colorOptions, faqs, sizeOptions } from '@/mocks/catalog';
-import { reviewsFor } from '@/mocks/reviews';
-import { useCartStore } from '@/store/cart';
-import type { Product } from '@/types/catalog';
-import styles from './styles.module.scss';
 
-export default function ProductBuy({ product }: { product: Product }) {
+interface ProductBuyProps {
+  product: Product;
+}
+
+function ProductBuy(props: ProductBuyProps) {
+  const { product } = props;
   const [color, setColor] = useState(product.colors[0]);
   const [size, setSize] = useState(product.sizes[2] ?? product.sizes[0]);
   const [quantity, setQuantity] = useState(1);
@@ -119,3 +133,5 @@ export default function ProductBuy({ product }: { product: Product }) {
     </div>
   );
 }
+
+export default ProductBuy;

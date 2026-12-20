@@ -1,9 +1,14 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import { defaultCategory } from '@/mocks/catalog';
+// Styles
 import styles from './styles.module.scss';
 
-export default function Hero() {
+// Config / Content
+import { defaultCategory } from '@/mocks/catalog';
+
+// Components
+import Image from 'next/image';
+import Link from 'next/link';
+
+function Hero() {
   return (
     <section className={styles.hero}>
       <div>
@@ -31,3 +36,5 @@ export default function Hero() {
     </section>
   );
 }
+
+export default Hero;

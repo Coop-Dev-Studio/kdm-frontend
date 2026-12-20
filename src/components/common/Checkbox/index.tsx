@@ -1,3 +1,4 @@
+// Styles
 import styles from './styles.module.scss';
 
 interface CheckboxProps {
@@ -6,7 +7,7 @@ interface CheckboxProps {
   onChange: (checked: boolean) => void;
 }
 
-export default function Checkbox(props: CheckboxProps) {
+function Checkbox(props: CheckboxProps) {
   const { label, checked, onChange } = props;
 
   return (
@@ -20,3 +21,5 @@ export default function Checkbox(props: CheckboxProps) {
     </label>
   );
 }
+
+export default Checkbox;

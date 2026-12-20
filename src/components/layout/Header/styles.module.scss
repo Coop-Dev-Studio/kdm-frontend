@@ -1,7 +1,7 @@
 @use 'styles/mixins' as *;
 
 .header {
-  // box model
+  // border
   border-bottom: 1px solid var(--line);
 }
 
@@ -9,10 +9,12 @@
   // box model
   display: flex;
   gap: 1rem;
-  align-items: center;
   width: min(100% - 2rem, var(--max));
   margin-inline: auto;
   padding-block: 1rem;
+
+  // flexbox
+  align-items: center;
 
   @include atTablet768 {
     // box model
@@ -34,8 +36,12 @@
 .menu {
   // box model
   display: grid;
-  place-items: center;
   padding: 0;
+
+  // css grid
+  place-items: center;
+
+  // border
   border: 0;
 
   // visual
@@ -53,15 +59,19 @@
   // box model
   display: none;
   gap: 1.25rem;
+
+  // flexbox
   align-items: center;
 
   button {
     // box model
     padding: 0;
-    border: 0;
 
     // typography
     color: inherit;
+
+    // border
+    border: 0;
 
     // visual
     background: transparent;
@@ -96,9 +106,13 @@
   // box model
   display: none;
   gap: 0.5rem;
+  padding: 0.65rem 1rem;
+
+  // flexbox
   align-items: center;
   flex: 1;
-  padding: 0.65rem 1rem;
+
+  // border
   border-radius: 4rem;
 
   // visual
@@ -107,11 +121,13 @@
   input {
     // box model
     width: 100%;
+
+    // border
     border: 0;
+    outline: none;
 
     // visual
     background: transparent;
-    outline: none;
   }
 
   @include atTablet768 {
@@ -124,13 +140,19 @@
   // box model
   display: flex;
   gap: 0.75rem;
+
+  // flexbox
   align-items: center;
 
   button {
     // box model
     display: grid;
-    place-items: center;
     padding: 0;
+
+    // css grid
+    place-items: center;
+
+    // border
     border: 0;
 
     // visual
@@ -145,6 +167,8 @@
 
   // box model
   display: grid;
+
+  // css grid
   place-items: center;
 
   span {
@@ -156,12 +180,14 @@
     // box model
     min-width: 1.1rem;
     padding: 0 0.2rem;
-    border-radius: 999px;
 
     // typography
     color: var(--white);
     font-size: 0.7rem;
     text-align: center;
+
+    // border
+    border-radius: 999px;
 
     // visual
     background: var(--black);

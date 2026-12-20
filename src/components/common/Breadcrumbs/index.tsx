@@ -1,12 +1,21 @@
-import Link from 'next/link';
+// Styles
 import styles from './styles.module.scss';
+
+// Components
+import Link from 'next/link';
 
 export interface Crumb {
   label: string;
   href?: string;
 }
 
-export default function Breadcrumbs({ items }: { items: Crumb[] }) {
+interface BreadcrumbsProps {
+  items: Crumb[];
+}
+
+function Breadcrumbs(props: BreadcrumbsProps) {
+  const { items } = props;
+
   return (
     <nav className={styles.nav} aria-label='Хлебные крошки'>
       {items.map((item, index) => (
@@ -18,3 +27,5 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
     </nav>
   );
 }
+
+export default Breadcrumbs;

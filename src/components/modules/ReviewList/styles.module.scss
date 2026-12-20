@@ -5,8 +5,12 @@
 
   button {
     // box model
-    justify-self: start;
     padding: 0.6rem 1rem;
+
+    // css grid
+    justify-self: start;
+
+    // border
     border: 1px solid var(--line);
     border-radius: 4rem;
 
@@ -20,6 +24,8 @@
     display: grid;
     gap: 0.35rem;
     padding: 1rem;
+
+    // border
     border: 1px solid var(--line);
     border-radius: 1rem;
   }

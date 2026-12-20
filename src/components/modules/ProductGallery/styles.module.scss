@@ -16,7 +16,7 @@
     gap: 0.5rem;
 
     @include atTablet768 {
-      // box model
+      // flexbox
       flex-direction: column;
     }
   }
@@ -24,6 +24,8 @@
   button {
     // box model
     padding: 0;
+
+    // border
     border: 0;
 
     // visual
@@ -34,6 +36,8 @@
   img {
     // box model
     width: 100%;
+
+    // border
     border-radius: 1.25rem;
 
     // visual

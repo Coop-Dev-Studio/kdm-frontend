@@ -1,7 +1,10 @@
-import Link from 'next/link';
+// Styles
 import styles from './not-found.module.scss';
 
-export default function NotFound() {
+// Components
+import Link from 'next/link';
+
+function NotFound() {
   return (
     <main className={styles.main}>
       <h1>Не найдено</h1>
@@ -10,3 +13,5 @@ export default function NotFound() {
     </main>
   );
 }
+
+export default NotFound;

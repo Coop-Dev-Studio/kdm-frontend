@@ -1,16 +1,23 @@
 'use client';
 
+// Styles
+import styles from './styles.module.scss';
+
+// Hooks
+import { useState } from 'react';
+import { useCartStore } from '@/store/cart';
+
+// Config / Content
+import { defaultCategory } from '@/mocks/catalog';
+
+// Components
 import Image from 'next/image';
 import Link from 'next/link';
 import { Menu, Search, ShoppingCart, User, X } from 'lucide-react';
-import { useState } from 'react';
-import { defaultCategory } from '@/mocks/catalog';
-import { useCartStore } from '@/store/cart';
-import styles from './styles.module.scss';
 
 const shopHref = `/category/${defaultCategory}`;
 
-export default function Header() {
+function Header() {
   const [open, setOpen] = useState(false);
   const count = useCartStore((state) =>
     state.lines.reduce((sum, line) => sum + line.quantity, 0),
@@ -58,3 +65,5 @@ export default function Header() {
     </header>
   );
 }
+
+export default Header;

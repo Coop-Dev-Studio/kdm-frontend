@@ -1,13 +1,4 @@
-import Button from '@/components/common/Button';
-import Checkbox from '@/components/common/Checkbox';
-import Range from '@/components/common/Range';
-import { PRICE_MAX, PRICE_MIN } from '@/lib/catalog';
-import {
-  categoryOptions,
-  colorOptions,
-  sizeOptions,
-  styles as styleOptions,
-} from '@/mocks/catalog';
+// Types & Interfaces
 import type {
   CatalogFilters,
   ColorId,
@@ -15,7 +6,25 @@ import type {
   SizeId,
   StyleSlug,
 } from '@/types/catalog';
+
+// Styles
 import styles from './styles.module.scss';
+
+// Utils
+import { PRICE_MAX, PRICE_MIN } from '@/lib/catalog';
+
+// Config / Content
+import {
+  categoryOptions,
+  colorOptions,
+  sizeOptions,
+  styles as styleOptions,
+} from '@/mocks/catalog';
+
+// Components
+import Button from '@/components/common/Button';
+import Checkbox from '@/components/common/Checkbox';
+import Range from '@/components/common/Range';
 
 interface FilterGroupProps {
   value: CatalogFilters;
@@ -29,7 +38,7 @@ function toggle<T>(list: T[], item: T) {
     : [...list, item];
 }
 
-export default function FilterGroup(props: FilterGroupProps) {
+function FilterGroup(props: FilterGroupProps) {
   const { value, onChange, onApply } = props;
 
   return (
@@ -133,3 +142,5 @@ export default function FilterGroup(props: FilterGroupProps) {
     </form>
   );
 }
+
+export default FilterGroup;

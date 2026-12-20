@@ -1,8 +1,13 @@
+// Styles
+import styles from './styles.module.scss';
+
+// Config / Content
+import { payments } from '@/mocks/catalog';
+
+// Components
 import Image from 'next/image';
 import Link from 'next/link';
 import Newsletter from '@/components/modules/Newsletter';
-import { payments } from '@/mocks/catalog';
-import styles from './styles.module.scss';
 
 const columns = [
   { title: 'Компания', items: ['О KDM', 'Магазины', 'Работа'] },
@@ -10,7 +15,7 @@ const columns = [
   { title: 'Вопросы', items: ['Аккаунт', 'Заказ', 'Оплата'] },
 ];
 
-export default function Footer() {
+function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={`wrap ${styles.grid}`}>
@@ -53,3 +58,5 @@ export default function Footer() {
     </footer>
   );
 }
+
+export default Footer;

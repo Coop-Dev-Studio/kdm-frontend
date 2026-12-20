@@ -1,5 +1,8 @@
-import { formatPrice } from '@/lib/format-price';
+// Styles
 import styles from './styles.module.scss';
+
+// Utils
+import { formatPrice } from '@/lib/format-price';
 
 interface PriceProps {
   price: number;
@@ -7,7 +10,7 @@ interface PriceProps {
   discountPercent?: number;
 }
 
-export default function Price(props: PriceProps) {
+function Price(props: PriceProps) {
   const { price, previousPrice, discountPercent } = props;
   const discounted = Boolean(discountPercent && previousPrice);
 
@@ -23,3 +26,5 @@ export default function Price(props: PriceProps) {
     </p>
   );
 }
+
+export default Price;

@@ -1,16 +1,21 @@
 'use client';
 
-import Image from 'next/image';
-import { useState } from 'react';
+// Styles
 import styles from './styles.module.scss';
 
-export default function ProductGallery({
-  images,
-  name,
-}: {
+// Hooks
+import { useState } from 'react';
+
+// Components
+import Image from 'next/image';
+
+interface ProductGalleryProps {
   images: string[];
   name: string;
-}) {
+}
+
+function ProductGallery(props: ProductGalleryProps) {
+  const { images, name } = props;
   const [current, setCurrent] = useState(0);
   const src = images[current] ?? images[0];
 
@@ -29,3 +34,5 @@ export default function ProductGallery({
     </div>
   );
 }
+
+export default ProductGallery;

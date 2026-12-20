@@ -4,16 +4,20 @@
   // box model
   display: grid;
   gap: 1.5rem;
-  align-items: center;
   padding: 2rem 0;
+
+  // css grid
+  align-items: center;
 
   // visual
   background: var(--canvas);
 
   @include atTablet768 {
+    // box model
+    padding-inline: 2rem;
+
     // css grid
     grid-template-columns: 1fr 1fr;
-    padding-inline: 2rem;
   }
 
   h1 {
@@ -34,10 +38,12 @@
     // box model
     display: inline-flex;
     padding: 0.85rem 2rem;
-    border-radius: 4rem;
 
     // typography
     color: var(--white);
+
+    // border
+    border-radius: 4rem;
 
     // visual
     background: var(--black);
@@ -54,6 +60,8 @@
     // box model
     width: 100%;
     height: 28rem;
+
+    // border
     border-radius: 1.25rem;
 
     // visual

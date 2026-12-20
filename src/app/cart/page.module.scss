@@ -28,15 +28,19 @@
   // box model
   display: grid;
   gap: 1rem;
+
+  // css grid
   justify-items: start;
 
   a {
     // box model
     padding: 0.75rem 1.5rem;
-    border-radius: 4rem;
 
     // typography
     color: var(--white);
+
+    // border
+    border-radius: 4rem;
 
     // visual
     background: var(--black);

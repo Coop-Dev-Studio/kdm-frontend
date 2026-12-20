@@ -1,8 +1,10 @@
 .price {
   // box model
   display: flex;
-  flex-wrap: wrap;
   gap: 0.5rem;
+
+  // flexbox
+  flex-wrap: wrap;
   align-items: center;
 
   // typography
@@ -17,15 +19,19 @@
 
 .percent {
   // box model
-  flex: 0 0 auto;
   width: fit-content;
   padding: 0.15rem 0.55rem;
-  border-radius: 4rem;
+
+  // flexbox
+  flex: 0 0 auto;
 
   // typography
   color: var(--red);
   font-size: 0.75rem;
   font-weight: 500;
+
+  // border
+  border-radius: 4rem;
 
   // visual
   background: #ff33331a;

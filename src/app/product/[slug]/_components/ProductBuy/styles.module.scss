@@ -11,8 +11,10 @@
   }
 
   h1 {
-    // typography
+    // box model
     margin-bottom: 0.5rem;
+
+    // typography
     font-size: 2rem;
   }
 }
@@ -36,7 +38,9 @@
 .actions {
   // box model
   display: flex;
-  flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.5rem;
+
+  // flexbox
+  flex-wrap: wrap;
 }

@@ -9,9 +9,11 @@
 .head {
   // box model
   display: flex;
+  gap: 1rem;
+
+  // flexbox
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
 
   h2 {
     // typography
@@ -21,10 +23,14 @@
   button {
     // box model
     display: inline-grid;
-    place-items: center;
     width: 2.5rem;
     height: 2.5rem;
     margin-left: 0.5rem;
+
+    // css grid
+    place-items: center;
+
+    // border
     border: 1px solid var(--line);
     border-radius: 50%;
 
@@ -45,16 +51,20 @@
 
   li {
     // box model
-    flex: 0 0 88%;
     display: grid;
     gap: 0.6rem;
     margin-right: 1rem;
     padding: 1.5rem;
+
+    // flexbox
+    flex: 0 0 88%;
+
+    // border
     border: 1px solid var(--line);
     border-radius: 1.25rem;
 
     @include atTablet768 {
-      // box model
+      // flexbox
       flex-basis: 32%;
     }
   }

@@ -1,7 +1,13 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+// Types & Interfaces
+import type { ReactNode } from 'react';
+
+// Styles
 import styles from './styles.module.scss';
+
+// Hooks
+import { useState } from 'react';
 
 export interface TabItem {
   id: string;
@@ -9,7 +15,12 @@ export interface TabItem {
   content: ReactNode;
 }
 
-export default function Tabs({ items }: { items: TabItem[] }) {
+interface TabsProps {
+  items: TabItem[];
+}
+
+function Tabs(props: TabsProps) {
+  const { items } = props;
   const [current, setCurrent] = useState(items[0]?.id ?? '');
   const active = items.find((item) => item.id === current) ?? items[0];
 
@@ -32,3 +43,5 @@ export default function Tabs({ items }: { items: TabItem[] }) {
     </div>
   );
 }
+
+export default Tabs;

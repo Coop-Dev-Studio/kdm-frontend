@@ -1,3 +1,4 @@
+// Styles
 import clsx from 'clsx';
 import styles from './styles.module.scss';
 
@@ -8,7 +9,7 @@ interface ColorSwatchProps {
   onClick: () => void;
 }
 
-export default function ColorSwatch(props: ColorSwatchProps) {
+function ColorSwatch(props: ColorSwatchProps) {
   const { label, hex, pressed, onClick } = props;
 
   return (
@@ -22,3 +23,5 @@ export default function ColorSwatch(props: ColorSwatchProps) {
     />
   );
 }
+
+export default ColorSwatch;

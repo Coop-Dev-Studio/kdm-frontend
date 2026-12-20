@@ -1,12 +1,21 @@
 'use client';
 
+// Types & Interfaces
+import type { CartLine as Line } from '@/store/cart';
+
+// Styles
+import styles from './styles.module.scss';
+
+// Utils
+import { formatPrice } from '@/lib/format-price';
+
+// Config / Content
+import { colorOptions, sizeOptions } from '@/mocks/catalog';
+
+// Components
 import Image from 'next/image';
 import { Trash2 } from 'lucide-react';
 import Counter from '@/components/common/Counter';
-import { colorOptions, sizeOptions } from '@/mocks/catalog';
-import type { CartLine as Line } from '@/store/cart';
-import { formatPrice } from '@/lib/format-price';
-import styles from './styles.module.scss';
 
 interface CartLineProps {
   line: Line;
@@ -14,7 +23,7 @@ interface CartLineProps {
   onRemove: () => void;
 }
 
-export default function CartLine(props: CartLineProps) {
+function CartLine(props: CartLineProps) {
   const { line, onQuantity, onRemove } = props;
   const color = colorOptions.find((item) => item.id === line.color)?.label;
   const size = sizeOptions.find((item) => item.id === line.size)?.label;
@@ -36,3 +45,5 @@ export default function CartLine(props: CartLineProps) {
     </article>
   );
 }
+
+export default CartLine;

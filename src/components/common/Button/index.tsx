@@ -1,5 +1,8 @@
-import clsx from 'clsx';
+// Types & Interfaces
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+
+// Styles
+import clsx from 'clsx';
 import styles from './styles.module.scss';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -7,7 +10,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'outline' | 'light';
 }
 
-export default function Button(props: ButtonProps) {
+function Button(props: ButtonProps) {
   const { children, variant = 'primary', className, type = 'button', ...rest } =
     props;
 
@@ -21,3 +24,5 @@ export default function Button(props: ButtonProps) {
     </button>
   );
 }
+
+export default Button;

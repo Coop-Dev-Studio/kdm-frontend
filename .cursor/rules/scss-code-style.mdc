@@ -1,0 +1,32 @@
+---
+description: SCSS module code style — property groups, mixins, grid vs flex
+globs: **/*.scss
+alwaysApply: false
+---
+
+# SCSS code style
+
+If the file uses breakpoint or hover mixins, start with `@use 'styles/mixins' as *;`.
+
+Group properties with comments, blank line between groups. Typical order:
+
+`positioning` → `variables` → `box model` → `flexbox` / `css grid` → `typography` → `border` → `visual`
+
+- `display` belongs in `box model`
+- Grid tracks go in `css grid`; this project uses shorthand `gap`
+- Breakpoints only via mixins (`atTablet768`, `hover`). Inside `@include`, use the same group comments — only for properties that change
+- Prefer CSS for layout; do not change JSX if styles are enough
+- Follow the neighboring file for padding shorthand vs longhand (this project often uses shorthand)
+
+```scss
+.cards {
+  // box model
+  display: grid;
+  gap: 0.5rem;
+
+  @include atTablet768 {
+    // css grid
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+```

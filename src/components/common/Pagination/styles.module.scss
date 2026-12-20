@@ -2,12 +2,16 @@
   // box model
   display: flex;
   gap: 0.5rem;
+
+  // flexbox
   justify-content: center;
 
   button {
     // box model
     min-width: 2.5rem;
     min-height: 2.5rem;
+
+    // border
     border: 1px solid var(--line);
     border-radius: 0.5rem;
 

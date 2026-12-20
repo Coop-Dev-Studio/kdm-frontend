@@ -1,19 +1,23 @@
-import { Star } from 'lucide-react';
+// Styles
 import styles from './styles.module.scss';
 
+// Components
+import { Star } from 'lucide-react';
+
 const STAR_COUNT = 5;
+
+interface RatingProps {
+  value: number;
+  count?: number;
+}
 
 function fillAt(value: number, index: number) {
   return Math.min(1, Math.max(0, value - index));
 }
 
-export default function Rating({
-  value,
-  count,
-}: {
-  value: number;
-  count?: number;
-}) {
+function Rating(props: RatingProps) {
+  const { value, count } = props;
+
   return (
     <p className={styles.rating}>
       <span className={styles.stars} aria-hidden>
@@ -35,3 +39,5 @@ export default function Rating({
     </p>
   );
 }
+
+export default Rating;

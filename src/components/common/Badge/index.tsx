@@ -1,5 +1,14 @@
+// Styles
 import styles from './styles.module.scss';
 
-export default function Badge({ children }: { children: string }) {
+interface BadgeProps {
+  children: string;
+}
+
+function Badge(props: BadgeProps) {
+  const { children } = props;
+
   return <span className={styles.badge}>{children}</span>;
 }
+
+export default Badge;

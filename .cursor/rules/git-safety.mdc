@@ -1,0 +1,19 @@
+---
+description: Never commit, amend, or open a pull request unless the user explicitly asks
+alwaysApply: true
+---
+
+# Git safety
+
+Never run `git commit`, `git commit --amend`, or `gh pr create` unless the user explicitly asks to commit or open a pull request in this message.
+
+Finishing a task, fixing a bug, or saying the work is done is not a request to commit. If it is unclear, stop and ask.
+
+```text
+# ❌ BAD — user said "fix the cart bug"
+git add src/app/cart/page.tsx
+git commit -m "Fix cart page"
+
+# ✅ GOOD — same request
+# edit the file, report what changed, leave the working tree uncommitted
+```
