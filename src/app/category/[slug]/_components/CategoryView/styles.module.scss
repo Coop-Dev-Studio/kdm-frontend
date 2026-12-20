@@ -2,18 +2,19 @@
 
 .page {
   // box model
-  padding-block: 1.5rem 3rem;
+  padding-block: 1.25rem 3rem;
 }
 
 .layout {
   // box model
   display: grid;
   gap: 1.5rem;
-  margin-top: 1rem;
+  margin-top: 1.25rem;
 
   @include atTablet768 {
     // css grid
-    grid-template-columns: 16rem 1fr;
+    grid-template-columns: 17.5rem 1fr;
+    align-items: start;
   }
 }
 
@@ -28,11 +29,86 @@
 }
 
 .panelOpen {
+  // positioning
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+
   // box model
-  display: block;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  overflow: auto;
+
+  // css grid
+  align-content: start;
+  justify-items: end;
+
+  // visual
+  background: #00000066;
+
+  @include atTablet768 {
+    // positioning
+    position: static;
+
+    // box model
+    padding: 0;
+
+    // css grid
+    justify-items: stretch;
+
+    // visual
+    background: transparent;
+  }
+
+  > button {
+    // box model
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+
+    // css grid
+    place-items: center;
+
+    // border
+    border: 0;
+    border-radius: 50%;
+
+    // visual
+    background: var(--white);
+    cursor: pointer;
+
+    @include atTablet768 {
+      // box model
+      display: none;
+    }
+  }
+
+  form {
+    // box model
+    width: 100%;
+  }
 }
 
 .openFilters {
+  // box model
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+
+  // css grid
+  place-items: center;
+
+  // border
+  border: 0;
+  border-radius: 50%;
+
+  // visual
+  background: var(--canvas);
+  cursor: pointer;
+
   @include atTablet768 {
     // box model
     display: none;
@@ -42,28 +118,59 @@
 .toolbar {
   // box model
   display: flex;
-  flex-wrap: wrap;
   gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+
+  // flexbox
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1rem;
 
   h1 {
     // typography
-    font-size: 2rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  p,
+  label {
+    // typography
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  select {
+    // box model
+    margin-left: 0.35rem;
+
+    // border
+    border: 0;
+
+    // visual
+    background: transparent;
   }
 }
 
 .grid {
   // box model
   display: grid;
-  gap: 1.25rem;
+  gap: 1rem 0.85rem;
 
   // css grid
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
-  @include atTablet768 {
+  @include atDesktopS {
     // css grid
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
   }
+}
+
+.pager {
+  // box model
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+
+  // border
+  border-top: 1px solid var(--line);
 }

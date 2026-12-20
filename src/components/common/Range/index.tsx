@@ -1,3 +1,4 @@
+// Styles
 import styles from './styles.module.scss';
 
 interface RangeProps {
@@ -8,7 +9,7 @@ interface RangeProps {
   onChange: (next: { min: number; max: number }) => void;
 }
 
-export default function Range(props: RangeProps) {
+function Range(props: RangeProps) {
   const { min, max, valueMin, valueMax, onChange } = props;
 
   return (
@@ -48,3 +49,5 @@ export default function Range(props: RangeProps) {
     </div>
   );
 }
+
+export default Range;

@@ -1,16 +1,45 @@
+@use 'styles/mixins' as *;
+
 .swatch {
   // box model
-  width: 2rem;
-  height: 2rem;
+  display: grid;
+  width: 2.3rem;
+  height: 2.3rem;
+
+  // css grid
+  place-items: center;
+
+  // border
   border: 1px solid var(--line);
   border-radius: 50%;
 
   // visual
   cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  @include hover {
+    // visual
+    transform: scale(1.06);
+  }
 }
 
 .pressed {
-  // box model
-  outline: 2px solid var(--black);
-  outline-offset: 2px;
+  // border
+  outline: 0;
+}
+
+.check,
+.checkDark {
+  // visual
+  pointer-events: none;
+}
+
+.check {
+  // typography
+  color: var(--white);
+}
+
+.checkDark {
+  // typography
+  color: var(--black);
 }

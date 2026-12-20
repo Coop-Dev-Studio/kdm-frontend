@@ -1,12 +1,19 @@
 'use client';
 
-import useEmblaCarousel from 'embla-carousel-react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import Rating from '@/components/common/Rating';
-import { homeReviews } from '@/mocks/catalog';
+// Styles
 import styles from './styles.module.scss';
 
-export default function HomeReviews() {
+// Hooks
+import useEmblaCarousel from 'embla-carousel-react';
+
+// Mocks
+import { homeReviews } from '@/mocks/catalog';
+
+// Components
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import Rating from '@/components/common/Rating';
+
+function HomeReviews() {
   const [ref, api] = useEmblaCarousel({ align: 'start', loop: true });
 
   return (
@@ -36,3 +43,5 @@ export default function HomeReviews() {
     </section>
   );
 }
+
+export default HomeReviews;

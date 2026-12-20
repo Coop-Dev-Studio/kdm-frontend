@@ -1,20 +1,32 @@
-import Link from 'next/link';
+// Styles
 import styles from './styles.module.scss';
+
+// Components
+import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
 
 export interface Crumb {
   label: string;
   href?: string;
 }
 
-export default function Breadcrumbs({ items }: { items: Crumb[] }) {
+interface BreadcrumbsProps {
+  items: Crumb[];
+}
+
+function Breadcrumbs(props: BreadcrumbsProps) {
+  const { items } = props;
+
   return (
     <nav className={styles.nav} aria-label='Хлебные крошки'>
       {items.map((item, index) => (
-        <span key={item.label}>
-          {index > 0 ? <span aria-hidden> / </span> : null}
+        <span className={styles.item} key={item.label}>
+          {index > 0 ? <ChevronRight size={14} aria-hidden /> : null}
           {item.href ? <Link href={item.href}>{item.label}</Link> : item.label}
         </span>
       ))}
     </nav>
   );
 }
+
+export default Breadcrumbs;

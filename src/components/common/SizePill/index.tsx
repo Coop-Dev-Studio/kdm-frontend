@@ -1,3 +1,4 @@
+// Styles
 import clsx from 'clsx';
 import styles from './styles.module.scss';
 
@@ -7,7 +8,7 @@ interface SizePillProps {
   onClick: () => void;
 }
 
-export default function SizePill(props: SizePillProps) {
+function SizePill(props: SizePillProps) {
   const { label, pressed, onClick } = props;
 
   return (
@@ -21,3 +22,5 @@ export default function SizePill(props: SizePillProps) {
     </button>
   );
 }
+
+export default SizePill;

@@ -1,19 +1,26 @@
 'use client';
 
-import { useState } from 'react';
-import Button from '@/components/common/Button';
-import { formatPrice } from '@/lib/format-price';
-import { summarize } from '@/lib/summary';
-import { useCartStore } from '@/store/cart';
+// Styles
 import styles from './styles.module.scss';
 
-export default function OrderSummary() {
+// Hooks
+import { useState } from 'react';
+import { useCartStore } from '@/store/cart';
+
+// Utils
+import { formatPrice } from '@/lib/format-price';
+import { summarize } from '@/lib/summary';
+
+// Components
+import Button from '@/components/common/Button';
+
+function OrderSummary() {
   const [code, setCode] = useState('');
   const lines = useCartStore((state) => state.lines);
   const promoApplied = useCartStore((state) => state.promoApplied);
-  const summary = summarize(lines, promoApplied);
   const promoError = useCartStore((state) => state.promoError);
   const applyPromo = useCartStore((state) => state.applyPromo);
+  const summary = summarize(lines, promoApplied);
 
   return (
     <aside className={styles.summary} aria-label='Итог'>
@@ -53,3 +60,5 @@ export default function OrderSummary() {
     </aside>
   );
 }
+
+export default OrderSummary;

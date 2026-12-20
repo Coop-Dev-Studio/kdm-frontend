@@ -1,10 +1,12 @@
-'use client';
+// Types & Interfaces
+import type { Product } from '@/types/catalog';
 
-import useEmblaCarousel from 'embla-carousel-react';
+// Styles
+import styles from './styles.module.scss';
+
+// Components
 import Link from 'next/link';
 import ProductCard from '@/components/modules/ProductCard';
-import type { Product } from '@/types/catalog';
-import styles from './styles.module.scss';
 
 interface ProductRowProps {
   title: string;
@@ -12,25 +14,24 @@ interface ProductRowProps {
   href: string;
 }
 
-export default function ProductRow(props: ProductRowProps) {
+function ProductRow(props: ProductRowProps) {
   const { title, products, href } = props;
-  const [ref] = useEmblaCarousel({ align: 'start', containScroll: 'trimSnaps' });
 
   return (
     <section className={styles.section}>
       <h2>{title}</h2>
-      <div className={styles.viewport} ref={ref}>
-        <div className={styles.row}>
-          {products.map((product) => (
-            <div className={styles.slide} key={product.id}>
-              <ProductCard product={product} />
-            </div>
-          ))}
-        </div>
-      </div>
+      <ul className={styles.grid}>
+        {products.map((product) => (
+          <li key={product.id}>
+            <ProductCard product={product} />
+          </li>
+        ))}
+      </ul>
       <Link className={styles.more} href={href}>
         Смотреть все
       </Link>
     </section>
   );
 }
+
+export default ProductRow;

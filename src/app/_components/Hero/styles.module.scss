@@ -4,27 +4,52 @@
   // box model
   display: grid;
   gap: 1.5rem;
-  align-items: center;
-  padding: 2rem 0;
+  padding: 2.5rem 1rem 0;
 
   // visual
   background: var(--canvas);
 
   @include atTablet768 {
+    // box model
+    gap: 2rem;
+    padding: 3.5rem max(2rem, calc((100% - var(--max)) / 2)) 0;
+
     // css grid
-    grid-template-columns: 1fr 1fr;
-    padding-inline: 2rem;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: end;
+  }
+
+  @include atDesktopS {
+    // box model
+    padding-inline: max(6.25rem, calc((100% - var(--max)) / 2));
+  }
+}
+
+.copy {
+  // box model
+  padding-bottom: 2rem;
+
+  @include atTablet768 {
+    // box model
+    padding-bottom: 4.5rem;
   }
 
   h1 {
     // typography
-    font-size: 2.5rem;
-    line-height: 1.1;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.05;
+    text-transform: uppercase;
+
+    @include atTablet768 {
+      // typography
+      font-size: 3.5rem;
+    }
   }
 
   p {
     // box model
-    margin-block: 1rem;
+    margin-block: 1rem 1.5rem;
 
     // typography
     color: var(--muted);
@@ -33,30 +58,85 @@
   a {
     // box model
     display: inline-flex;
-    padding: 0.85rem 2rem;
-    border-radius: 4rem;
+    min-width: 13rem;
+    padding: 0.95rem 2.4rem;
+
+    // flexbox
+    justify-content: center;
 
     // typography
     color: var(--white);
+    font-weight: 500;
+
+    // border
+    border-radius: 4rem;
 
     // visual
     background: var(--black);
+    transition: opacity 0.2s ease;
+
+    @include hover {
+      // visual
+      opacity: 0.88;
+    }
+  }
+}
+
+.stats {
+  // box model
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+
+  // flexbox
+  flex-wrap: wrap;
+
+  li {
+    // box model
+    display: grid;
+    gap: 0.15rem;
+    padding-right: 1.25rem;
+
+    // border
+    border-right: 1px solid var(--line);
   }
 
-  ul {
+  li:last-child {
     // box model
-    display: flex;
-    gap: 1.5rem;
-    margin-top: 1.5rem;
+    padding-right: 0;
+
+    // border
+    border-right: 0;
+  }
+
+  strong {
+    // typography
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  span {
+    // typography
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+}
+
+.photo {
+  // positioning
+  position: relative;
+
+  // box model
+  min-height: 22rem;
+
+  @include atTablet768 {
+    // box model
+    min-height: 32rem;
   }
 
   img {
-    // box model
-    width: 100%;
-    height: 28rem;
-    border-radius: 1.25rem;
-
     // visual
     object-fit: cover;
+    object-position: center top;
   }
 }

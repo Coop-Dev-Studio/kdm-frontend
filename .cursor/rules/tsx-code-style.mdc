@@ -1,0 +1,57 @@
+---
+description: Page and component code style — import comments, top-down structure
+globs: src/app/**/*.tsx,src/components/**/*.tsx
+alwaysApply: false
+---
+
+# Pages and components
+
+Read the file top to bottom. Group imports with comments, blank line between groups. Skip unused groups.
+
+Typical order:
+
+`Types & Interfaces` → `Styles` → `Hooks` → `Utils` / `API` / `Actions` → `Config` → `Mocks` → `Components` → `Assets`
+
+- `// Config` is for configs only (`next/font`, env, app constants)
+- `// Mocks` is for imports from `@/mocks/*` only
+- `'use client'` first, then a blank line, then imports
+- Labels: `Types`, `Interfaces`, or `Types & Interfaces` — match the neighboring file
+- `clsx` goes with `Styles`
+- Follow the neighboring file for `Utils` / `API` / `Hooks` order
+- After imports: constants → props types → `generateMetadata` (pages) → component → `export default`
+- Inside the component: destructure props → hooks/state → derived values → early return → handlers → effects → JSX
+- Comment why, not what. Keep `TODO` / `WARN`. Do not add section comments inside the function body
+- Do not reorder imports in untouched files
+
+```tsx
+'use client';
+
+// Types & Interfaces
+import type { Product } from '@/types/catalog';
+
+// Styles
+import styles from './styles.module.scss';
+
+// Hooks
+import { useState } from 'react';
+
+// Components
+import Button from '@/components/common/Button';
+
+interface ProductBuyProps {
+  product: Product;
+}
+
+function ProductBuy(props: ProductBuyProps) {
+  const { product } = props;
+  const [quantity, setQuantity] = useState(1);
+
+  const handleAdd = () => {
+    // ...
+  };
+
+  return null;
+}
+
+export default ProductBuy;
+```

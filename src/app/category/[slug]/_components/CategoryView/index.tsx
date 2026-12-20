@@ -1,26 +1,36 @@
 'use client';
 
+// Types & Interfaces
+import type { Product, SortId, Style } from '@/types/catalog';
+
+// Styles
+import styles from './styles.module.scss';
+
+// Hooks
 import { useMemo, useState } from 'react';
-import Breadcrumbs from '@/components/common/Breadcrumbs';
-import Pagination from '@/components/common/Pagination';
-import FilterGroup from '@/components/modules/FilterGroup';
-import ProductCard from '@/components/modules/ProductCard';
+
+// Utils
 import {
   applyFilters,
   emptyFilters,
   pageOf,
   sortProducts,
 } from '@/lib/catalog';
-import type { Product, SortId, Style } from '@/types/catalog';
-import styles from './styles.module.scss';
 
-export default function CategoryView({
-  style,
-  products,
-}: {
+// Components
+import { SlidersHorizontal, X } from 'lucide-react';
+import Breadcrumbs from '@/components/common/Breadcrumbs';
+import Pagination from '@/components/common/Pagination';
+import FilterGroup from '@/components/modules/FilterGroup';
+import ProductCard from '@/components/modules/ProductCard';
+
+interface CategoryViewProps {
   style: Style;
   products: Product[];
-}) {
+}
+
+function CategoryView(props: CategoryViewProps) {
+  const { style, products } = props;
   const [draft, setDraft] = useState(emptyFilters);
   const [applied, setApplied] = useState(emptyFilters);
   const [sort, setSort] = useState<SortId>('popular');
@@ -43,6 +53,15 @@ export default function CategoryView({
       />
       <div className={styles.layout}>
         <div className={filtersOpen ? styles.panelOpen : styles.panel}>
+          {filtersOpen ? (
+            <button
+              type='button'
+              aria-label='Закрыть фильтры'
+              onClick={() => setFiltersOpen(false)}
+            >
+              <X />
+            </button>
+          ) : null}
           <FilterGroup
             value={draft}
             onChange={setDraft}
@@ -56,13 +75,6 @@ export default function CategoryView({
         <section>
           <div className={styles.toolbar}>
             <h1>{style.name}</h1>
-            <button
-              type='button'
-              className={styles.openFilters}
-              onClick={() => setFiltersOpen(true)}
-            >
-              Фильтры
-            </button>
             <p>
               {paged.total === 0
                 ? 'Ничего не найдено'
@@ -80,6 +92,14 @@ export default function CategoryView({
                 <option value='price-desc'>Сначала дороже</option>
               </select>
             </label>
+            <button
+              type='button'
+              className={styles.openFilters}
+              aria-label='Фильтры'
+              onClick={() => setFiltersOpen(true)}
+            >
+              <SlidersHorizontal size={18} />
+            </button>
           </div>
           {paged.total === 0 ? (
             <p>Ничего не найдено</p>
@@ -92,13 +112,17 @@ export default function CategoryView({
               ))}
             </ul>
           )}
-          <Pagination
-            page={paged.page}
-            pageCount={paged.pageCount}
-            onPage={setPage}
-          />
+          <div className={styles.pager}>
+            <Pagination
+              page={paged.page}
+              pageCount={paged.pageCount}
+              onPage={setPage}
+            />
+          </div>
         </section>
       </div>
     </main>
   );
 }
+
+export default CategoryView;

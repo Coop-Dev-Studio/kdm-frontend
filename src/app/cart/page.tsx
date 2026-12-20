@@ -1,14 +1,21 @@
 'use client';
 
+// Styles
+import styles from './page.module.scss';
+
+// Hooks
+import { useCartStore } from '@/store/cart';
+
+// Mocks
+import { defaultCategory } from '@/mocks/catalog';
+
+// Components
 import Link from 'next/link';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import CartLine from '@/components/modules/CartLine';
 import OrderSummary from '@/components/modules/OrderSummary';
-import { defaultCategory } from '@/mocks/catalog';
-import { useCartStore } from '@/store/cart';
-import styles from './page.module.scss';
 
-export default function CartPage() {
+function CartPage() {
   const lines = useCartStore((state) => state.lines);
   const setQuantity = useCartStore((state) => state.setQuantity);
   const removeLine = useCartStore((state) => state.removeLine);
@@ -26,7 +33,7 @@ export default function CartPage() {
         </div>
       ) : (
         <div className={styles.layout}>
-          <div>
+          <div className={styles.lines}>
             {lines.map((line) => (
               <CartLine
                 key={line.lineId}
@@ -42,3 +49,5 @@ export default function CartPage() {
     </main>
   );
 }
+
+export default CartPage;

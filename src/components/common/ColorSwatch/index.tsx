@@ -1,5 +1,9 @@
+// Styles
 import clsx from 'clsx';
 import styles from './styles.module.scss';
+
+// Components
+import { Check } from 'lucide-react';
 
 interface ColorSwatchProps {
   label: string;
@@ -8,8 +12,9 @@ interface ColorSwatchProps {
   onClick: () => void;
 }
 
-export default function ColorSwatch(props: ColorSwatchProps) {
+function ColorSwatch(props: ColorSwatchProps) {
   const { label, hex, pressed, onClick } = props;
+  const light = hex.toLowerCase() === '#ffffff' || hex.toLowerCase() === '#f0d5a8';
 
   return (
     <button
@@ -19,6 +24,12 @@ export default function ColorSwatch(props: ColorSwatchProps) {
       aria-label={label}
       aria-pressed={pressed}
       onClick={onClick}
-    />
+    >
+      {pressed ? (
+        <Check size={16} className={light ? styles.checkDark : styles.check} />
+      ) : null}
+    </button>
   );
 }
+
+export default ColorSwatch;

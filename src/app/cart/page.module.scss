@@ -2,7 +2,7 @@
 
 .page {
   // box model
-  padding-block: 1.5rem 3rem;
+  padding-block: 1.25rem 3rem;
 
   h1 {
     // box model
@@ -10,35 +10,59 @@
 
     // typography
     font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
   }
 }
 
 .layout {
   // box model
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
+  min-width: 0;
 
-  @include atTablet768 {
+  @include atDesktopS {
     // css grid
-    grid-template-columns: 1.4fr 0.8fr;
+    grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 0.8fr);
+    align-items: start;
   }
+}
+
+.lines {
+  // box model
+  min-width: 0;
+  padding: 0.25rem 1.15rem 0.35rem;
+
+  // border
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
 }
 
 .empty {
   // box model
   display: grid;
   gap: 1rem;
+
+  // css grid
   justify-items: start;
 
   a {
     // box model
     padding: 0.75rem 1.5rem;
-    border-radius: 4rem;
 
     // typography
     color: var(--white);
 
+    // border
+    border-radius: 4rem;
+
     // visual
     background: var(--black);
+    transition: opacity 0.2s ease;
+
+    @include hover {
+      // visual
+      opacity: 0.88;
+    }
   }
 }

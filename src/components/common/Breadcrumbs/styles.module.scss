@@ -1,5 +1,34 @@
+@use 'styles/mixins' as *;
+
 .nav {
+  // box model
+  display: flex;
+  gap: 0.35rem;
+
+  // flexbox
+  flex-wrap: wrap;
+  align-items: center;
+
   // typography
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+.item {
+  // box model
+  display: inline-flex;
+  gap: 0.35rem;
+
+  // flexbox
+  align-items: center;
+
+  a {
+    // visual
+    transition: color 0.2s ease;
+
+    @include hover {
+      // typography
+      color: var(--black);
+    }
+  }
 }

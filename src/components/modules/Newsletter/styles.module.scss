@@ -1,27 +1,113 @@
-.form {
+@use 'styles/mixins' as *;
+
+.banner {
+  // positioning
+  position: relative;
+  z-index: 2;
+
   // box model
   display: grid;
-  gap: 0.75rem;
+  gap: 1.5rem;
+  width: min(100% - 2rem, var(--max));
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+
+  // border
+  border-radius: 1.25rem;
+
+  // visual
+  background: var(--black);
+
+  @include atTablet768 {
+    // box model
+    width: min(100% - 4rem, var(--max));
+    padding: 2.25rem 4rem;
+
+    // css grid
+    grid-template-columns: 1fr minmax(16rem, 22rem);
+    align-items: center;
+  }
+
+  @include atDesktopS {
+    // box model
+    width: min(100% - 12.5rem, var(--max));
+  }
 
   h2 {
     // typography
     color: var(--white);
-    font-size: 1.5rem;
-  }
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-transform: uppercase;
 
-  span {
-    // typography
-    color: var(--white);
+    @include atTablet768 {
+      // typography
+      font-size: 2.25rem;
+    }
   }
+}
+
+.form {
+  // box model
+  display: grid;
+  gap: 0.75rem;
+}
+
+.field {
+  // box model
+  display: flex;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+
+  // flexbox
+  align-items: center;
+
+  // typography
+  color: var(--muted);
+
+  // border
+  border-radius: 4rem;
+
+  // visual
+  background: var(--white);
 
   input {
-    // visual
-    background: var(--white);
+    // box model
+    width: 100%;
+
+    // typography
     color: var(--black);
+
+    // border
+    border: 0;
+    outline: none;
+
+    // visual
+    background: transparent;
   }
 
-  p {
-    // typography
-    color: var(--white);
+  &:focus-within {
+    // visual
+    box-shadow: 0 0 0 2px var(--white);
   }
+}
+
+.sr {
+  // positioning
+  position: absolute;
+
+  // box model
+  width: 1px;
+  height: 1px;
+
+  // visual
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.form p {
+  // typography
+  color: var(--white);
 }

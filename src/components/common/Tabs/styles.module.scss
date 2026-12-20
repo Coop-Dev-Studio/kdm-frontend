@@ -1,25 +1,44 @@
+@use 'styles/mixins' as *;
+
 .list {
   // box model
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  display: grid;
+  margin-bottom: 1.5rem;
+
+  // css grid
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  // border
   border-bottom: 1px solid var(--line);
 
   button {
     // box model
-    padding: 0.75rem 0;
+    padding: 1rem 0.5rem;
+
+    // typography
+    color: var(--muted);
+    text-align: center;
+
+    // border
     border: 0;
 
     // visual
     background: transparent;
     cursor: pointer;
+    transition: color 0.2s ease;
+
+    @include hover {
+      // typography
+      color: var(--black);
+    }
   }
 
   button[aria-selected='true'] {
-    // box model
-    border-bottom: 2px solid var(--black);
-
     // typography
-    font-weight: 700;
+    color: var(--black);
+    font-weight: 500;
+
+    // border
+    border-bottom: 2px solid var(--black);
   }
 }

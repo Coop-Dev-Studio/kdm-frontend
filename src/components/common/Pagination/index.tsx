@@ -1,3 +1,4 @@
+// Styles
 import styles from './styles.module.scss';
 
 interface PaginationProps {
@@ -6,7 +7,7 @@ interface PaginationProps {
   onPage: (page: number) => void;
 }
 
-export default function Pagination(props: PaginationProps) {
+function Pagination(props: PaginationProps) {
   const { page, pageCount, onPage } = props;
   if (pageCount <= 1) return null;
 
@@ -41,3 +42,5 @@ export default function Pagination(props: PaginationProps) {
     </nav>
   );
 }
+
+export default Pagination;

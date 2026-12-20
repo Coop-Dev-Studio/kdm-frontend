@@ -1,3 +1,4 @@
+// Styles
 import styles from './styles.module.scss';
 
 interface CounterProps {
@@ -5,7 +6,7 @@ interface CounterProps {
   onChange: (value: number) => void;
 }
 
-export default function Counter(props: CounterProps) {
+function Counter(props: CounterProps) {
   const { value, onChange } = props;
 
   return (
@@ -28,3 +29,5 @@ export default function Counter(props: CounterProps) {
     </div>
   );
 }
+
+export default Counter;
