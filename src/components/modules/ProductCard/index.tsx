@@ -9,6 +9,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Price from '@/components/common/Price';
 import Rating from '@/components/common/Rating';
+import FavoriteButton from '@/components/modules/FavoriteButton';
 
 interface ProductCardProps {
   product: Product;
@@ -19,6 +20,9 @@ function ProductCard(props: ProductCardProps) {
 
   return (
     <article className={styles.card} data-testid='product-card'>
+      <div className={styles.heart}>
+        <FavoriteButton productId={product.id} />
+      </div>
       <Link href={`/product/${product.slug}`}>
         <span className={styles.photo}>
           <Image

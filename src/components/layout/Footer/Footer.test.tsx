@@ -12,5 +12,7 @@ describe('Footer', () => {
     await user.type(screen.getByLabelText('Почта'), 'a@kdm.test');
     await user.click(screen.getByRole('button', { name: 'Подписаться' }));
     expect(screen.getByText('Остаёмся на этой странице.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'О KDM' })).toHaveAttribute('href', '/about');
+    expect(screen.getByRole('button', { name: 'Доставка' })).toBeInTheDocument();
   });
 });

@@ -12,6 +12,7 @@ import localFont from 'next/font/local';
 // Components
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
+import StoreHydration from '@/components/layout/StoreHydration';
 
 const inter = localFont({
   src: [
@@ -50,6 +51,7 @@ function RootLayout(props: Readonly<RootLayoutProps>) {
   return (
     <html lang='ru'>
       <body className={inter.variable}>
+        <StoreHydration />
         <Header />
         {children}
         <Footer />

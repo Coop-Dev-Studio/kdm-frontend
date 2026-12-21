@@ -23,6 +23,7 @@ import Rating from '@/components/common/Rating';
 import SizePill from '@/components/common/SizePill';
 import Tabs from '@/components/common/Tabs';
 import Accordion from '@/components/modules/Accordion';
+import FavoriteButton from '@/components/modules/FavoriteButton';
 import ProductCard from '@/components/modules/ProductCard';
 import ProductGallery from '@/components/modules/ProductGallery';
 import ReviewList from '@/components/modules/ReviewList';
@@ -37,6 +38,7 @@ function ProductBuy(props: ProductBuyProps) {
   const [color, setColor] = useState(product.colors[0]);
   const [size, setSize] = useState(product.sizes[2] ?? product.sizes[0]);
   const [quantity, setQuantity] = useState(1);
+  const [added, setAdded] = useState<{ color: string; size: string } | null>(null);
   const addLine = useCartStore((state) => state.addLine);
   const reviews = reviewsFor(product.id);
   const lead = product.description.split(/(?<=\.)\s+/).slice(0, 2).join(' ');
@@ -45,7 +47,10 @@ function ProductBuy(props: ProductBuyProps) {
     <div className={styles.buy}>
       <ProductGallery images={product.images} name={product.name} />
       <div className={styles.info}>
-        <h1>{product.name}</h1>
+        <div className={styles.titleRow}>
+          <h1>{product.name}</h1>
+          <FavoriteButton productId={product.id} />
+        </div>
         <Rating value={product.rating} count={product.reviewCount} />
         <Price
           price={product.price}
@@ -88,7 +93,11 @@ function ProductBuy(props: ProductBuyProps) {
           <Counter value={quantity} onChange={setQuantity} />
           <Button
             type='button'
-            onClick={() =>
+            onClick={() => {
+              const colorLabel =
+                colorOptions.find((item) => item.id === color)?.label ?? color;
+              const sizeLabel =
+                sizeOptions.find((item) => item.id === size)?.label ?? size;
               addLine({
                 productId: product.id,
                 slug: product.slug,
@@ -98,12 +107,18 @@ function ProductBuy(props: ProductBuyProps) {
                 price: product.price,
                 quantity,
                 image: product.image,
-              })
-            }
+              });
+              setAdded({ color: colorLabel, size: sizeLabel });
+            }}
           >
             В корзину
           </Button>
         </div>
+        {added ? (
+          <p className={styles.added}>
+            Добавлено · {added.color} · {added.size}
+          </p>
+        ) : null}
       </div>
       <div className={styles.tabs}>
         <Tabs

@@ -6,6 +6,7 @@ import styles from './styles.module.scss';
 // Hooks
 import { useState } from 'react';
 import { useCartStore } from '@/store/cart';
+import { useFavoritesStore } from '@/store/favorites';
 
 // Mocks
 import { defaultCategory } from '@/mocks/catalog';
@@ -13,7 +14,7 @@ import { defaultCategory } from '@/mocks/catalog';
 // Components
 import Image from 'next/image';
 import Link from 'next/link';
-import { Menu, Search, ShoppingCart, User, X } from 'lucide-react';
+import { Heart, Menu, Search, ShoppingCart, User, X } from 'lucide-react';
 
 const shopHref = `/category/${defaultCategory}`;
 
@@ -22,6 +23,7 @@ function Header() {
   const count = useCartStore((state) =>
     state.lines.reduce((sum, line) => sum + line.quantity, 0),
   );
+  const favoriteCount = useFavoritesStore((state) => state.ids.length);
 
   return (
     <header className={styles.header}>
@@ -53,6 +55,10 @@ function Header() {
           <input aria-label='Поиск' placeholder='Поиск' />
         </form>
         <div className={styles.actions}>
+          <Link href='/favorites' className={styles.favorites} aria-label='Избранное'>
+            <Heart />
+            {favoriteCount > 0 ? <span>{favoriteCount}</span> : null}
+          </Link>
           <Link href='/cart' className={styles.cart} aria-label='Корзина'>
             <ShoppingCart />
             {count > 0 ? <span>{count}</span> : null}

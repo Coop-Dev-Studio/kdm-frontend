@@ -58,13 +58,20 @@
 
 .main {
   // box model
+  display: block;
+  width: 100%;
   aspect-ratio: 358 / 290;
+  padding: 0;
 
   // css grid
   order: -1;
 
   // border
+  border: 0;
   border-radius: 1.25rem;
+
+  // visual
+  cursor: pointer;
 }
 
 @include atTablet768 {
@@ -95,4 +102,52 @@
     // css grid
     order: 0;
   }
+}
+
+.dialog {
+  // box model
+  width: min(90vw, 36rem);
+  padding: 0.75rem;
+
+  // border
+  border: 0;
+  border-radius: 1.25rem;
+
+  // visual
+  background: var(--white);
+
+  &::backdrop {
+    // visual
+    background: rgb(0 0 0 / 55%);
+  }
+}
+
+.shot {
+  // positioning
+  position: relative;
+
+  // box model
+  aspect-ratio: 3 / 4;
+
+  img {
+    // visual
+    object-fit: cover;
+  }
+}
+
+.close {
+  // box model
+  margin-top: 0.75rem;
+  padding: 0.65rem 1rem;
+
+  // typography
+  color: var(--white);
+
+  // border
+  border: 0;
+  border-radius: 4rem;
+
+  // visual
+  background: var(--black);
+  cursor: pointer;
 }

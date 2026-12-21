@@ -1,12 +1,23 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { faqs, products } from '@/mocks/catalog';
+import { useCartStore } from '@/store/cart';
+import { useFavoritesStore } from '@/store/favorites';
 import ProductBuy from './index';
 
 function sentenceCount(text: string) {
   return text.split(/[.!?]+/).filter((part) => part.trim()).length;
 }
+
+beforeEach(() => {
+  useCartStore.setState({
+    lines: [],
+    promoApplied: false,
+    promoError: null,
+  });
+  useFavoritesStore.setState({ ids: [] });
+});
 
 describe('ProductBuy', () => {
   it('opens the description tab first and keeps color, size and review on the same page', async () => {
@@ -49,5 +60,27 @@ describe('ProductBuy', () => {
       'href',
       `/product/${related[0].slug}`,
     );
+  });
+
+  it('removes the open product from favorites without changing the cart', async () => {
+    const user = userEvent.setup();
+    const product = products[0];
+    useFavoritesStore.setState({ ids: [product.id] });
+    render(<ProductBuy product={product} related={[]} />);
+    await user.click(screen.getByRole('button', { name: 'В избранном' }));
+    expect(useFavoritesStore.getState().ids).toEqual([]);
+    expect(useCartStore.getState().lines).toEqual([]);
+  });
+
+  it('shows the added color and size and keeps that line after another color', async () => {
+    const user = userEvent.setup();
+    const product = products[0];
+    render(<ProductBuy product={product} related={[]} />);
+    expect(screen.queryByText(/Добавлено/)).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'M' }));
+    await user.click(screen.getByRole('button', { name: 'В корзину' }));
+    expect(screen.getByText('Добавлено · Чёрный · M')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Белый' }));
+    expect(screen.getByText('Добавлено · Чёрный · M')).toBeInTheDocument();
   });
 });

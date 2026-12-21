@@ -1,6 +1,9 @@
 @use 'styles/mixins' as *;
 
 .card {
+  // positioning
+  position: relative;
+
   // box model
   min-width: 0;
 
@@ -31,6 +34,14 @@
       transform: scale(1.03);
     }
   }
+}
+
+.heart {
+  // positioning
+  position: absolute;
+  z-index: 1;
+  top: 0.75rem;
+  right: 0.75rem;
 }
 
 .photo {

@@ -9,10 +9,27 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Newsletter from '@/components/modules/Newsletter';
 
-const columns = [
-  { title: 'Компания', items: ['О KDM', 'Магазины', 'Работа'] },
-  { title: 'Помощь', items: ['Доставка', 'Возврат', 'Таблица размеров'] },
-  { title: 'Вопросы', items: ['Аккаунт', 'Заказ', 'Оплата'] },
+const columns: { title: string; items: { label: string; href?: string }[] }[] = [
+  {
+    title: 'Компания',
+    items: [
+      { label: 'О KDM', href: '/about' },
+      { label: 'Магазины' },
+      { label: 'Работа' },
+    ],
+  },
+  {
+    title: 'Помощь',
+    items: [
+      { label: 'Доставка' },
+      { label: 'Возврат' },
+      { label: 'Таблица размеров' },
+    ],
+  },
+  {
+    title: 'Вопросы',
+    items: [{ label: 'Аккаунт' }, { label: 'Заказ' }, { label: 'Оплата' }],
+  },
 ];
 
 function Footer() {
@@ -32,8 +49,12 @@ function Footer() {
               <h2>{column.title}</h2>
               <ul>
                 {column.items.map((item) => (
-                  <li key={item}>
-                    <button type='button'>{item}</button>
+                  <li key={item.label}>
+                    {item.href ? (
+                      <Link href={item.href}>{item.label}</Link>
+                    ) : (
+                      <button type='button'>{item.label}</button>
+                    )}
                   </li>
                 ))}
               </ul>

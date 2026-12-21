@@ -1,0 +1,60 @@
+@use 'styles/mixins' as *;
+
+.page {
+  // box model
+  padding-block: 1.25rem 3rem;
+
+  h1 {
+    // box model
+    margin-block: 1rem 1.5rem;
+
+    // typography
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+}
+
+.grid {
+  // box model
+  display: grid;
+  gap: 1rem 0.85rem;
+
+  // css grid
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @include atDesktopS {
+    // css grid
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+  }
+}
+
+.empty {
+  // box model
+  display: grid;
+  gap: 1rem;
+
+  // css grid
+  justify-items: start;
+
+  a {
+    // box model
+    padding: 0.75rem 1.5rem;
+
+    // typography
+    color: var(--white);
+
+    // border
+    border-radius: 4rem;
+
+    // visual
+    background: var(--black);
+    transition: opacity 0.2s ease;
+
+    @include hover {
+      // visual
+      opacity: 0.88;
+    }
+  }
+}

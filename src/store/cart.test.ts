@@ -14,6 +14,7 @@ const tee = {
 };
 
 beforeEach(() => {
+  localStorage.clear();
   useCartStore.setState({
     lines: [],
     promoApplied: false,
@@ -46,8 +47,19 @@ describe('cart', () => {
     expect(summary.total).toBe(12000 - 2400 + 1500);
   });
 
-  it('starts empty, which is the state after a reload', () => {
-    expect(useCartStore.getState().lines).toEqual([]);
-    expect(useCartStore.getState().count()).toBe(0);
+  it('restores lines after a reload', async () => {
+    useCartStore.getState().addLine(tee);
+    const saved = localStorage.getItem('kdm-cart');
+    expect(saved).toContain('p1');
+    useCartStore.setState({
+      lines: [],
+      promoApplied: false,
+      promoError: null,
+    });
+    localStorage.setItem('kdm-cart', saved ?? '');
+    await useCartStore.persist.rehydrate();
+    const lines = useCartStore.getState().lines;
+    expect(lines).toHaveLength(1);
+    expect(lines[0]?.size).toBe('m');
   });
 });

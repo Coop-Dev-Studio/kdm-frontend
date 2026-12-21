@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
 import { isPromoCode, summarize } from '@/lib/summary';
 import type { ColorId, SizeId } from '@/types/catalog';
 
@@ -41,46 +42,55 @@ export function lineKey(productId: string, color: ColorId, size: SizeId) {
   return `${productId}:${color}:${size}`;
 }
 
-export const useCartStore = create<CartState>((set, get) => ({
-  lines: [],
-  promoApplied: false,
-  promoError: null,
-  addLine: (input) => {
-    const lineId = lineKey(input.productId, input.color, input.size);
-    set((state) => {
-      const existing = state.lines.find((line) => line.lineId === lineId);
-      if (!existing) {
-        return { lines: [...state.lines, { ...input, lineId }] };
-      }
-      return {
-        lines: state.lines.map((line) =>
-          line.lineId === lineId
-            ? { ...line, quantity: line.quantity + input.quantity }
-            : line,
-        ),
-      };
-    });
-  },
-  setQuantity: (lineId, quantity) => {
-    if (quantity < 1) return;
-    set((state) => ({
-      lines: state.lines.map((line) =>
-        line.lineId === lineId ? { ...line, quantity } : line,
-      ),
-    }));
-  },
-  removeLine: (lineId) => {
-    set((state) => ({
-      lines: state.lines.filter((line) => line.lineId !== lineId),
-    }));
-  },
-  applyPromo: (code) => {
-    if (isPromoCode(code)) {
-      set({ promoApplied: true, promoError: null });
-      return;
-    }
-    set({ promoError: 'Такого промокода нет' });
-  },
-  count: () => get().lines.reduce((sum, line) => sum + line.quantity, 0),
-  summary: () => summarize(get().lines, get().promoApplied),
-}));
+export const useCartStore = create<CartState>()(
+  persist(
+    (set, get) => ({
+      lines: [],
+      promoApplied: false,
+      promoError: null,
+      addLine: (input) => {
+        const lineId = lineKey(input.productId, input.color, input.size);
+        set((state) => {
+          const existing = state.lines.find((line) => line.lineId === lineId);
+          if (!existing) {
+            return { lines: [...state.lines, { ...input, lineId }] };
+          }
+          return {
+            lines: state.lines.map((line) =>
+              line.lineId === lineId
+                ? { ...line, quantity: line.quantity + input.quantity }
+                : line,
+            ),
+          };
+        });
+      },
+      setQuantity: (lineId, quantity) => {
+        if (quantity < 1) return;
+        set((state) => ({
+          lines: state.lines.map((line) =>
+            line.lineId === lineId ? { ...line, quantity } : line,
+          ),
+        }));
+      },
+      removeLine: (lineId) => {
+        set((state) => ({
+          lines: state.lines.filter((line) => line.lineId !== lineId),
+        }));
+      },
+      applyPromo: (code) => {
+        if (isPromoCode(code)) {
+          set({ promoApplied: true, promoError: null });
+          return;
+        }
+        set({ promoError: 'Такого промокода нет' });
+      },
+      count: () => get().lines.reduce((sum, line) => sum + line.quantity, 0),
+      summary: () => summarize(get().lines, get().promoApplied),
+    }),
+    {
+      name: 'kdm-cart',
+      storage: createJSONStorage(() => localStorage),
+      skipHydration: true,
+    },
+  ),
+);

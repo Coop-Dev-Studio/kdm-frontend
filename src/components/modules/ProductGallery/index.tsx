@@ -5,7 +5,7 @@ import clsx from 'clsx';
 import styles from './styles.module.scss';
 
 // Hooks
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 // Components
 import Image from 'next/image';
@@ -20,6 +20,18 @@ function ProductGallery(props: ProductGalleryProps) {
   const shots = images.slice(0, 3);
   const [current, setCurrent] = useState(0);
   const src = shots[current] ?? shots[0];
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  const openShot = () => {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    dialog.querySelector<HTMLButtonElement>('button')?.focus();
+  };
+
+  const closeShot = () => {
+    dialogRef.current?.close();
+  };
 
   return (
     <div className={styles.gallery}>
@@ -38,9 +50,39 @@ function ProductGallery(props: ProductGalleryProps) {
           </li>
         ))}
       </ul>
-      <div className={styles.main}>
-        <Image src={src} alt={name} fill sizes='(max-width: 1023px) 100vw, 444px' />
-      </div>
+      <button
+        type='button'
+        className={styles.main}
+        aria-label='Открыть снимок'
+        onClick={openShot}
+      >
+        {src ? (
+          <Image src={src} alt='' fill sizes='(max-width: 1023px) 100vw, 444px' />
+        ) : null}
+      </button>
+      <dialog
+        ref={dialogRef}
+        className={styles.dialog}
+        aria-label='Крупное фото'
+        onKeyDown={(event) => {
+          if (event.key !== 'Escape') return;
+          event.preventDefault();
+          closeShot();
+        }}
+      >
+        {src ? (
+          <div className={styles.shot}>
+            <Image src={src} alt={name} fill sizes='90vw' />
+          </div>
+        ) : null}
+        <button
+          type='button'
+          className={styles.close}
+          onClick={closeShot}
+        >
+          Закрыть
+        </button>
+      </dialog>
     </div>
   );
 }
